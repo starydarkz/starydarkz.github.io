@@ -66,77 +66,96 @@ En el portal, la etiqueta `amphtml` indicaba una ubicación externa, bajo `ingat
 
 ### Idiomas: una página que aparentemente funciona
 
-El resultado indexado conservaba las referencias a Educación Continuada del IPL, pero incluía LANCARTOTO en el título y la descripción. A diferencia de Secundaria y Portal, encontramos una página que conservaba elementos legítimos. La anomalía no era tan evidente a primera vista.
+A diferencia de Secundaria y Portal, en `idiomas.ipl.edu.do` encontramos una página que todavía conservaba su contenido institucional. Sin embargo, detrás de esta aparente normalidad existía un mecanismo de redirección bastante interesante.
 
-![F14 — Resultado de Google para Idiomas](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/F14-idiomas-google.webp?raw=true)
-
-*F14. Resultado indexado que combina identidad institucional y marca de apuestas.*
-
-![F14 — Pagina web secundaria.ipl.edu.do](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/03.webp?raw=true)
-
- Un único fragmento es suficiente para identificarla al revisar el código:
+Al revisar el código fuente encontramos el siguiente script:
 
 ```html
 <script data-lp-id-redirect="1">
+(function(){
+  var target="https://ingatamp.online/lancartoto/loyola.html";
+  var delay=1200;
+  function isGooglebot(){
+    try {
+      var ua = String(navigator.userAgent || '').toLowerCase();
+      return ua.indexOf('googlebot') !== -1
+        || ua.indexOf('google-inspectiontool') !== -1
+        || ua.indexOf('adsbot-google') !== -1
+        || ua.indexOf('apis-google') !== -1
+        || ua.indexOf('mediapartners-google') !== -1
+        || ua.indexOf('storebot-google') !== -1
+        || ua.indexOf('google-extended') !== -1
+        || ua.indexOf('googleother') !== -1;
+    } catch (e) { return false; }
+  }
+  function go(){ try { window.location.replace(target); } catch (e) {} }
+  if (isGooglebot()) return;
+  setTimeout(go, delay);
+})();
+</script>
 ```
 
-Estos son los elementos que identificamos en E03:
+Lo primero que llama nuestra atención es la función `isGooglebot()`. Esta obtiene el User-Agent del navegador mediante `navigator.userAgent` y busca ocho identificadores asociados a servicios de Google. No verifica la identidad real del visitante: simplemente compara cadenas de texto.
 
-| Artefacto de E03 | Interpretación |
-|---|---|
-| `data-lp-id-redirect="1"` | Marcador de un script inyectado o añadido |
-| `isGooglebot` | Identificación de rastreadores a partir de información del navegador |
-| `window.location.replace` | API del navegador usada para cambiar de ubicación |
-| `delay=1200` | Retardo declarativo de 1.2 s |
-| Destino externo bajo `ingatamp[.]online` | Página AMP asociada a LANCARTOTO |
+Pero ¿por qué una plataforma de educación continua necesitaría identificar específicamente a los rastreadores de Google antes de redirigir a sus visitantes?
 
-El código comprueba el tipo de visitante antes de cambiar su ubicación. Es evidencia de una lógica de ocultamiento selectivo, conocida como SEO Cloaking; no confirma qué recibió Google ni que todos los visitantes fueran redirigidos.
+La respuesta está en estas dos líneas:
 
-
-**Forensic Note —** Conservar el HTML y el contenido renderizado, junto con fecha y registros HTTP, permite contrastar la lógica del código con lo que realmente se observó.
-
-#### La página de destino
-
-Recopilamos también `loyola.html` (E04), un documento AMP (un formato web usado para publicar páginas) con título LANCARTOTO y una URL de referencia principal que volvía al sitio institucional.
-
-```html
-<title>LANCARTOTO - Educación Continuada | IPL</title>
-<link rel="canonical" href="https://idiomas.ipl.edu.do/">
+```javascript
+if (isGooglebot()) return;
+setTimeout(go, delay);
 ```
 
-Al contar los elementos `a[href]` de ese archivo, aparecen **13 enlaces** hacia `pusatrestaurant[.]com/lancartoto/`. El pie de página promocional y el enlace mostrado al pasar el puntero son visibles en la captura.
+Si encuentra una coincidencia, el script termina sin ejecutar la redirección. En caso contrario, programa la ejecución de `go()` después de 1,200 milisegundos. Esta función utiliza `window.location.replace(target)` para navegar hacia el dominio externo, sustituyendo la entrada actual del historial del navegador. Por eso, el botón de retroceso no necesariamente devuelve al usuario a la página institucional.
 
-![F15 — Enlace de la página promocional](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/F15-idiomas-destino.webp?raw=true)
+![Flujo de redirección selectiva](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/flujo-idiomas.webp?raw=true)
 
-*F15. El navegador muestra una ruta promocional externa en el enlace del pie de página. E04 permite verificar que no se trata únicamente de un texto de la captura.*
+*Flujo reconstruido a partir del script original.*
 
-La coincidencia de la URL de referencia, la marca y el enlace comercial sostiene una relación documental entre las dos páginas. No demuestra que el titular administrativo del dominio externo sea el autor de la modificación institucional.
+Este comportamiento es consistente con una técnica conocida como **SEO Cloaking**. La posible intención es aprovechar la reputación del dominio institucional para obtener visibilidad en buscadores mientras los visitantes convencionales son enviados hacia contenido de apuestas. El código demuestra la lógica selectiva, pero no que Google haya sido efectivamente engañado.
+
+#### ¿A dónde nos lleva la redirección?
+
+Al acceder al destino definido en `target`, encontramos nuevamente contenido promocional asociado a LANCARTOTO.
+
+![Página externa de destino](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/03.webp?raw=true)
+
+*Página externa indicada por el script de Idiomas.*
+
+En el HTML de esta segunda página identificamos 13 enlaces hacia `pusatrestaurant[.]com/lancartoto/`. Esto establece una relación documental entre ambas páginas, pero no permite atribuir la modificación institucional a los operadores del dominio externo.
+
+Lo interesante es que no era necesario reemplazar completamente el contenido institucional. Bastaba con añadir un script que controlara el destino del visitante. No estamos ante una redirección HTTP tradicional, sino ante una navegación ejecutada del lado del cliente mediante JavaScript, después de recibir el HTML.
+
+**Defender's Note —** Un monitor que únicamente comprueba respuestas HTTP 200 podría pasar por alto este comportamiento. Resulta importante vigilar la integridad del contenido, los cambios en scripts y las conexiones hacia dominios externos no autorizados.
+
+[Escaneo de Idiomas en URLScan](https://urlscan.io/result/01a2b4ba-c3d0-751e-b211-2467cd96cfaa/).
+
+
 
 **U03:** [escaneo de Idiomas](https://urlscan.io/result/01a2b4ba-c3d0-751e-b211-2467cd96cfaa/).
 
 > [!TIP]
 > **Defender's Note —** Un monitor que solo verifica el status HTTP o una prueba de disponibilidad no está buscando este comportamiento. Un control de integridad podría vigilar el título, la URL declarada como principal, los dominios externos y scripts añadidos, comparándolos con una línea base autorizada; un cambio legítimo debe quedar asociado a una solicitud de cambio del propietario.
 
-### Sistemas: un indicio, no una confirmación
+### Sistemas: otra sorpresa en Google
 
-En los resultados de búsqueda encontramos referencias a NAGATOTO bajo el servicio de Sistemas. Sin embargo, al navegar directamente se reportó contenido normal. No conservamos un HTML anómalo de esa ruta, por lo que no la contamos como un compromiso confirmado.
+Continuando con la búsqueda de otros servicios del Loyola, encontramos algo curioso. Entre los resultados de Google aparecía `sistemas.ipl.edu.do`, pero esta vez asociado a una marca de apuestas diferente: NAGATOTO.
 
-![F20 — Resultado indexado de Sistemas y Montecristi](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/F20-sistemas-montecristi.webp?raw=true)
+![Resultado de Google asociado al servicio de Sistemas](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/F20-sistemas-montecristi.webp?raw=true)
 
-*F20. El resultado indexado de Sistemas muestra NAGATOTO. El caso municipal se desarrolla en el capítulo II.*
+Sin embargo, al acceder directamente a la página, encontramos contenido aparentemente normal. A diferencia de los casos anteriores, no pudimos identificar contenido de apuestas dentro de la página ni confirmar la existencia de algún mecanismo de redirección.
 
-**Evidencia U04:** [URLScan de Sistemas](https://urlscan.io/result/01a2b4bb-467e-7585-a497-bedca18a3b54/), pendiente revalidar el contenido.
+Es posible que Google todavía conservara información de una modificación anterior o que existiera algún mecanismo de ocultamiento que no logramos identificar durante nuestra revisión. Por el momento, lo dejaremos como un hallazgo sospechoso.
 
-### Resultados de la revisión de Loyola
+### Una misma institución, diferentes escenarios
 
-| Servicio | Hallazgo | Evidencia |
-|---|---|---|
-| Secundaria | Documento promocional ZONA66 con referencia al dominio institucional | E01, U01 |
-| Portal | Documento LANCARTOTO y referencia externa AMP | E02, U02 |
-| Idiomas | Metadatos promocionales, lógica de navegación diferenciada y documento de destino | E03, E04, F14, F15, U03 |
-| Sistemas | Texto NAGATOTO indexado; sin HTML anómalo corroborado | F20, U04 |
+Hasta este punto, habíamos encontrado cuatro servicios de una misma institución relacionados, de alguna manera, con contenido de apuestas en línea.
 
-Los tres primeros servicios muestran evidencia documental de contenido ajeno a la institución. En los HTML de Secundaria, Portal e Idiomas aparece también el mismo valor de Google Site Verification. Este dato no permite atribuir el cambio a una cuenta de terceros: puede ser un valor legítimo de la propia institución.
+En Secundaria y Portal encontramos páginas promocionales que se mostraban directamente bajo los dominios institucionales. En Idiomas, por el contrario, se conservaba la página legítima, pero se utilizaba JavaScript para redirigir selectivamente a los visitantes. Finalmente, en Sistemas encontramos referencias a apuestas en Google, aunque no pudimos confirmar su origen.
+
+Lo interesante es que, aunque los mecanismos observados son diferentes, todos presentan un elemento en común: la asociación de contenido de apuestas con dominios que poseen una identidad y reputación institucional.
+
+Y es precisamente aquí donde nuestra investigación comienza a tomar otro rumbo. Quizás lo más valioso para quienes están detrás de estas modificaciones no sea el contenido de las páginas ni la información que almacenan, sino algo que la institución ha construido durante años: **su reputación y la confianza asociada a sus dominios.**
 
 ## La confianza como objetivo
 
@@ -154,55 +173,7 @@ Este comportamiento se conoce como *Gambling SEO Spam*. Google documenta técnic
 
 > **Attacker's Note — La confianza también tiene valor.** Nada en los documentos permite confirmar un robo de información. En cambio, la exposición comercial es una hipótesis sustentada por las marcas, los metadatos y los enlaces observados. La reputación preexistente de un dominio puede ser un activo de interés para el operador, aunque no conozcamos sus decisiones ni el resultado real de la actividad.
 
-## Siguiendo los enlaces, no las suposiciones
 
-La asociación más fuerte que encontramos no fue un apodo ni una dirección IP compartida: fue una relación entre artefactos.
-
-![D03 — Correlación documental de infraestructura y marcas](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/D03-correlacion.png?raw=true)
-
-*Las flechas sólidas representan vínculos documentales observados; las punteadas, correlaciones promocionales que no equivalen a identidad de operador.*
-
-En el caso ZONA66, `secundaria.html` incluye una referencia a la marca bajo el dominio `zona66[.]com`. Durante la investigación se registró además un resultado de URLScan relativo a una página bajo `zona66a24[.]lol` ([U15](https://urlscan.io/result/019e200b-d255-73af-ba35-9338ea0db546/)). La segunda referencia es una pista histórica, no un flujo completo revalidado a partir del archivo de Secundaria.
-
-En los documentos de LANCARTOTO encontramos `ingatamp[.]online` y `pusatrestaurant[.]com`; la asociación documental está respaldada por E02–E04 y las 13 referencias de la segunda por E04. No todos los recursos externos constituyen indicadores de compromiso.
-
-## El ecosistema promocional en Telegram
-
-Durante el seguimiento de la infraestructura se identificaron espacios promocionales en Telegram cuyo contenido incluía publicidad de LANCARTOTO, enlaces alternativos, promociones, conversaciones de soporte y menciones de ZONA66. En las capturas se observa uso del idioma indonesio. Nos interesaba comprobar la coincidencia comercial de las marcas y destinos, no identificar a personas privadas.
-
-> **Figura F01–F02 — estructura del grupo.** Insertar versiones revisadas de las capturas originales 221052 y 221108. Se observa una agrupación temática y un espacio para bonos. Ocultar cuentas personales, avatares y datos identificativos innecesarios.
->
-> **Figura F03–F04 — mensajes promocionales y soporte.** Insertar derivados revisados de 221117 y 221124. No publicar nombres de usuarios, transacciones o identificadores de cuentas.
->
-> **Figura F05–F08 — promoción y URLs alternativas.** Insertar derivados de 221157, 221217, 221224 y 221239 con los enlaces visibles neutralizados. Mantener fechas si son legibles.
-
-Las capturas 221239 y otras publicaciones hacen referencia a enlaces de acceso alternativos de la marca, un aspecto coherente con la necesidad comercial de mantener un acceso a destinos que pueden cambiar. Los mensajes son testimonios/publicidad de los propios participantes: no verificamos los pagos, premios, saldos ni resultados que anuncian.
-
-En F09 se observan mensajes con fechas de 2025 y advertencias/promoción de enlaces en el grupo. Esto indica que existía actividad promocional previa a nuestra revisión, no que el IPL estuviese comprometido desde 2025.
-
-> **Figura F09–F12 — contexto temporal y búsqueda interna.** Véanse el índice privado y las capturas 221244, 222509, 222834 y 223043. No utilizar conversaciones o transacciones individuales como prueba técnica de un compromiso.
-
-En el contexto de la investigación se señaló la existencia de numerosas menciones de ZONA66 en búsquedas dentro de un grupo LANCARTOTO. No utilizaremos un conteo exacto hasta recuperar y validar la pantalla correspondiente. Una mención puede ser una promoción, una comparación o un reenvío.
-
-**Forensic Note —** La coincidencia de marca, enlaces promocionales o funciones administrativas en un canal es una relación comercial observable. Un administrador de Telegram no es necesariamente el intruso que alteró una web; no tenemos acceso a registros internos que prueben esa identidad.
-
-## El contexto dominicano y el modus operandi
-
-Mientras se discuten los casinos sospechosos promocionados en redes sociales dominicanas, también conviene distinguir esa actividad del abuso técnico de sitios institucionales. El 23 de enero de 2026, la Dirección de Casinos y Juegos de Azar publicó una [advertencia sobre publicidad engañosa en plataformas digitales (R06)](https://www.casinos.gob.do/wp-content/uploads/2026/01/MHE-2026-001917-Aviso-de-Advertencia-Publicidad-enganosa-en-plataformas-digitales.pdf). No tenemos pruebas de que dicha publicidad y nuestros hallazgos compartan operadores, aunque ambos fenómenos pueden aprovechar la confianza de terceros.
-
-Un estudio de ADEX sobre el abuso de dominios de confianza en campañas iGaming documenta páginas promocionales en dominios gubernamentales y educativos de Indonesia ([R04](https://adex.com/blog/abuse-of-trusted-domains-in-igaming/)). Un documento de trabajo del Banco de Indonesia sobre las apuestas en línea describe también la inserción de contenido de apuestas en portales oficiales y educativos ([R05, WP-14-2025, PDF](https://www.bi.go.id/id/publikasi/kajian/Documents/WP-14-2025.pdf)).
-
-Estos ejemplos externos ofrecen un contexto coherente con nuestro modus operandi observado. No identifican a nuestras víctimas dominicanas ni atribuyen estos documentos al mismo operador investigado.
-
-| Patrón comparativo | Evidencia local |
-|---|---|
-| Uso de entornos institucionales | IPL, Museo, MSP, Montecristi, UASD y El Café |
-| Inserción de enlaces y contenido | HTML preservados E05–E12 |
-| Respuesta anómala no necesariamente evidente al usuario | E03 y E07 |
-| Comercialización mediante páginas de apuestas | E01, E02, E04, E05 y publicaciones promocionales |
-| Relación técnica con el estudio externo | No establecida |
-
-El caso dominicano merece ser contado por sí mismo, no como si ya se conociera una campaña internacional única.
 
 ## ¿Fue Loyola el único?
 
