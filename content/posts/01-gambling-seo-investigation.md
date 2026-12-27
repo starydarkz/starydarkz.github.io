@@ -3,7 +3,7 @@ title: "Black Hat SEO: apostando con la confianza de las instituciones dominican
 date: 2026-12-26
 draft: false
 description: "Capítulo I — El negocio de la confianza ajena"
-cover: "https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/Gambling SEO_ La trampa institucional?raw=true"
+cover: "https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/Gambling SEO_ La trampa institucional.png?raw=true"
 categories: ["Serie de Investigación"]
 tags: ["Gambling SEO", "Black Hat SEO", "SEO Cloaking", "Ciberseguridad", "República Dominicana"]
 readtime: "15"
