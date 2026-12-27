@@ -1,5 +1,5 @@
 ---
-title: "Ransomware Deep Dive Capitulo 4: Generacion 2005 - 2012 y GPcode"
+title: "Ransomware Deep Dive Capitulo 4: Generacion 2005 - 2012, GPcode Ransomware"
 date: 2026-06-10
 draft: false
 description: "La evolución del ransomware, Generacion 2005 - 2012 y GPcode"

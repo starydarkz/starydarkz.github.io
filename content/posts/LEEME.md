@@ -1,0 +1,2 @@
+# Publicación
+Conserva los originales privados. Copia `assets/` a la carpeta de imágenes del blog y ajusta las rutas según el generador. Los diagramas son ilustraciones, no capturas. Las capturas de Telegram y las iniciales de Loyola quedan pendientes de revisión o recuperación. Los enlaces a anexos de la versión anterior del capítulo I requieren incorporar los archivos originales del ZIP anterior; no se han reconstruido aquí. Verifica los escaneos y notifica a las entidades antes de publicar.
