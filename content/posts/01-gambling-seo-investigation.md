@@ -44,7 +44,7 @@ Nota: Por su puesto en cada analisis realizado se dejara links de referencia y l
 
 **Evidencia U01:** [URLScan de Secundaria](https://urlscan.io/result/01a2a5f9-ac71-736e-a08d-d5814306516d/). 
 
-El codifo fuente analizado contiene recursos propios de una plantilla de comercio adaptada y una referencia a `zona66[.]com`. La marca, el contenido y los metadatos constituyen evidencias de una sustitución del contenido esperado. Un recurso de terceros no demuestra que su titular haya sufrido el mismo compromiso.
+El codigo fuente analizado contiene recursos propios de una plantilla de comercio adaptada y una referencia a `zona66[.]com`. La marca, el contenido y los metadatos constituyen evidencias de una sustitución del contenido esperado. Un recurso de terceros no demuestra que su titular haya sufrido el mismo compromiso.
 
 El mecanismo de acceso inicial y el alcance interno no están determinados, lo que si sabemos es que esto no es para nada normal xd. Nos limitaremos solo a analizar lo que esta expuesto publicamente, desde un punto de vista forense, tener acceso a los equipos afectados y a las bitacoras (logs) pueden ayudar a deterner el alcance, metodo de acceso inicial, desde donde y cuando se realizo esta intrusion o ataque web.
 
@@ -72,6 +72,8 @@ El resultado indexado conservaba las referencias a Educación Continuada del IPL
 
 *F14. Resultado indexado que combina identidad institucional y marca de apuestas.*
 
+![F14 — Pagina web secundaria.ipl.edu.do](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/03.webp?raw=true)
+
  Un único fragmento es suficiente para identificarla al revisar el código:
 
 ```html
@@ -90,9 +92,6 @@ Estos son los elementos que identificamos en E03:
 
 El código comprueba el tipo de visitante antes de cambiar su ubicación. Es evidencia de una lógica de ocultamiento selectivo, conocida como SEO Cloaking; no confirma qué recibió Google ni que todos los visitantes fueran redirigidos.
 
-![D02 — Flujo de navegación observado en el análisis de Idiomas](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/D02-cloaking.png?raw=true)
-
-*D02. Interpretación de E03–E04; no prueba el comportamiento de todos los visitantes.*
 
 **Forensic Note —** Conservar el HTML y el contenido renderizado, junto con fecha y registros HTTP, permite contrastar la lógica del código con lo que realmente se observó.
 
