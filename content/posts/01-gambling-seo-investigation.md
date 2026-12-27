@@ -20,7 +20,7 @@ Entramos en `secundaria.ipl.edu.do`, como cualquier usuario que busca informaci�
 
 Pero en lugar de información académica, lo que encontramos es una página inundada de contenido de apuestas bajo la marca ZONA66... máquinas tragamonedas, promociones y referencias a juegos en línea, todo ello en un idioma distinto al habitual de la institución (en indonesio).
 
-![F14 — Pagina web secundaria.ipl.edu.do](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/01.png?raw=true)
+![F14 — Pagina web secundaria.ipl.edu.do](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/01.webp?raw=true)
 
 ¿Qué hace entonces una página de apuestas dentro de un dominio institucional? ¿Sera acaso un caso aislado?
 
@@ -52,7 +52,7 @@ El mecanismo de acceso inicial y el alcance interno no están determinados, lo q
 
 Al ampliar la revisión a otros servicios del IPL, encontramos un segundo documento promocional, esta vez bajo la marca LANCARTOTO.
 
-![F14 — Pagina web secundaria.ipl.edu.do](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/02.png?raw=true)
+![F14 — Pagina web secundaria.ipl.edu.do](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/02.webp?raw=true)
 
 
 En el portal, la etiqueta `amphtml` indicaba una ubicación externa, bajo `ingatamp[.]online/lancartoto/portal.html`. Su título declaraba LANCARTOTO y la URL indicada como principal correspondía al servicio legítimo.
