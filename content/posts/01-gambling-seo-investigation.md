@@ -1,9 +1,9 @@
 ---
-title: "Gambling SEO: apostando con la confianza de las instituciones dominicanas - Capítulo I"
+title: "Black Hat SEO: apostando con la confianza de las instituciones dominicanas - Capítulo I"
 date: 2026-12-26
 draft: false
 description: "Capítulo I — El negocio de la confianza ajena"
-cover: ""
+cover: "https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/Gambling SEO_ La trampa institucional?raw=true"
 categories: ["Serie de Investigación"]
 tags: ["Gambling SEO", "Black Hat SEO", "SEO Cloaking", "Ciberseguridad", "República Dominicana"]
 readtime: "15"
@@ -196,7 +196,7 @@ En el segundo capítulo revisaremos los demás sitios dominicanos que encontramo
 
 ## Indicadores de compromiso (IOC) y observables
 
-Los siguientes indicadores permiten orientar una revisión defensiva. Los dominios externos se presentan como texto neutralizado para evitar accesos accidentales. Su presencia debe evaluarse en contexto; no implica que todo el dominio sea malicioso ni identifica al responsable.
+Los siguientes indicadores permiten orientar una revisión defensiva. Los dominios externos se presentan como texto neutralizado para evitar accesos accidentales. Su presencia debe evaluarse en contexto, esto no implica que todo el dominio sea malicioso ni identifica al responsable.
 
 | Tipo | Indicador | Contexto |
 |---|---|---|
