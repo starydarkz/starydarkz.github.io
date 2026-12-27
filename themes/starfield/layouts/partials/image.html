@@ -1,0 +1,29 @@
+{{ $local := false }}
+{{ if hasPrefix .src "/images/" }}{{ $local = resources.Get (strings.TrimPrefix "/" .src) }}{{ end }}
+<img src="{{ .src }}" alt="{{ .alt }}" decoding="async"
+  {{ if .hero }}class="post-cover" fetchpriority="high"{{ else }}loading="lazy"{{ end }}
+  {{ with $local }}
+    width="{{ .Width }}" height="{{ .Height }}"
+    {{ if in (slice "png" "jpeg" "webp") .MediaType.SubType }}
+      {{ if not $.hero }}
+        {{ $preview := .Resize "24x webp q30" }}
+        style="--preview: url('data:image/webp;base64,{{ $preview.Content | base64Encode | safeCSS }}')"
+      {{ end }}
+      {{ $limit := cond (eq $.card true) 960 1600 }}
+      {{ $quality := cond (eq $.card true) 75 (cond (eq $.hero true) 80 90) }}
+      {{ $set := slice }}
+      {{ range slice 320 480 640 960 1280 1600 }}
+        {{ if and (lt . $local.Width) (le . $limit) }}
+          {{ $scaled := $local.Resize (printf "%dx webp q%d" . $quality) }}
+          {{ $set = $set | append (printf "%s %dw" $scaled.RelPermalink .) }}
+        {{ end }}
+      {{ end }}
+      {{ if le .Width $limit }}
+        {{ $full := . }}
+        {{ if ne .MediaType.SubType "webp" }}{{ $full = .Process (printf "webp q%d" $quality) }}{{ end }}
+        {{ $set = $set | append (printf "%s %dw" $full.RelPermalink .Width) }}
+      {{ end }}
+      srcset="{{ delimit $set ", " | safeHTMLAttr }}"
+      sizes="{{ if $.card }}(max-width: 590px) calc(100vw - 32px), 380px{{ else if $.hero }}(max-width: 810px) calc(100vw - 32px), 782px{{ else }}(max-width: 812px) calc(100vw - 32px), 780px{{ end }}"
+    {{ end }}
+  {{ end }}>

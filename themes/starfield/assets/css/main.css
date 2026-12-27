@@ -2,7 +2,11 @@
    StaryDarkz — Starfield Theme · main.css
    ============================================= */
 
-/* ── Google Fonts loaded via head.html ── */
+@font-face { font-family: 'Nunito'; font-weight: 200 1000; font-display: swap; src: url('/fonts/nunito-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Kalam'; font-weight: 400; font-display: swap; src: url('/fonts/kalam-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Kalam'; font-weight: 700; font-display: swap; src: url('/fonts/kalam-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Caveat'; font-weight: 400 700; font-display: swap; src: url('/fonts/caveat-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-weight: 400; font-display: swap; src: url('/fonts/dm-mono-latin-400-normal.woff2') format('woff2'); }
 
 :root {
   --mint:        #4DFFC4;
@@ -148,7 +152,7 @@ main { flex: 1; }
 .footer-links a { font-family: var(--font-mono); font-size: 11px; color: var(--texts); text-decoration: none; transition: color 0.2s; }
 .footer-links a:hover { color: var(--mint); }
 .footer-sep { color: rgba(77,255,196,0.2); }
-.footer-copy { font-family: var(--font-mono); font-size: 10px; color: #1e3a4a; letter-spacing: 1px; }
+.footer-copy { font-family: var(--font-mono); font-size: 10px; color: var(--texts); letter-spacing: 1px; }
 
 /* ── Wavy dividers ── */
 .wavy-div { width: 100%; opacity: 0.2; margin: 4px 0 28px; }

@@ -6,7 +6,9 @@ description: "Descripción corta que aparece en la tarjeta del blog"
 cover: "/images/posts/{{ .File.ContentBaseName }}.png"
 categories: ["Web"]   # Web | Malware | Red Team | CTF | Crypto | Network
 tags: ["tag1", "tag2"]
-readtime: "10"
+# series: "Nombre de la serie"
+# chapter: 1
+# readtime: 10
 featured: false
 ---
 

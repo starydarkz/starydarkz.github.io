@@ -3,10 +3,11 @@ title: "Ransomware Deep Dive Capitulo 4: Generacion 2005 - 2012, GPcode Ransomwa
 date: 2026-06-10
 draft: false
 description: "La evolución del ransomware, Generacion 2005 - 2012 y GPcode"
-cover: "https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/portada_cap4_serieransomware.png?raw=true"
+cover: "/images/portada_cap4_serieransomware.png"
 categories: ["Serie de Investigación"]
 tags: ["Serie:Ransomware Deep Dive"]
-readtime: "12"
+series: "Ransomware Deep Dive"
+chapter: 4
 featured: false
 ---
 
@@ -23,7 +24,7 @@ Aquí ya vemos mejoras claras, principalmente:
 Sin embargo, también se destacan algunas debilidades como:
 
 
-![imagen 1](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/image001.png?raw=true)
+![imagen 1](/images/image001.png)
 
 
 Es una etapa de transición: **de “bloqueo básico” --> a “cifrado real pero imperfecto”**

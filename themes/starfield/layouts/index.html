@@ -28,8 +28,8 @@
     <p class="feat-desc">{{ .Params.description }}</p>
     <div class="feat-meta">
       <span class="feat-cat tag-{{ $catSlug }}">{{ $cat }}</span>
-      <span>{{ .Date.Format "2006-01-02" }}</span>
-      <span>{{ .Params.readtime }} min</span>
+      <span>{{ time.Format "2 January 2006" .Date }}</span>
+      <span>{{ .Params.readtime | default .ReadingTime }} min</span>
     </div>
   </a>
   {{ end }}
@@ -61,7 +61,7 @@
     <a href="{{ .RelPermalink }}" class="proj-card">
       {{ with .Params.cover }}
       <div class="proj-card-cover">
-        <img src="{{ . }}" alt="{{ $.Title }}" loading="lazy">
+        {{ partial "image.html" (dict "src" . "alt" "" "card" true) }}
       </div>
       {{ end }}
       <div class="proj-header">

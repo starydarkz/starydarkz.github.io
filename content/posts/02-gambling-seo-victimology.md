@@ -3,14 +3,15 @@ title: "Black Hat SEO: apostando con la confianza de las instituciones dominican
 date: 2026-12-26
 draft: false
 description: "Capítulo II — Comprometidos a plena vista"
-cover: "https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/black_hat_SEO.webp?raw=true"
+cover: "/images/black_hat_SEO.webp"
 categories: ["Serie de Investigación"]
 tags: ["Gambling SEO", "Black Hat SEO", "SEO Cloaking", "Ciberseguridad", "República Dominicana"]
-readtime: "10"
+series: "Black Hat SEO"
+chapter: 2
 featured: false
 ---
 
-# Capítulo II — Comprometidos a plena vista
+**Capítulo II — Comprometidos a plena vista**
 
 En el capítulo anterior nos hicimos una pregunta: ¿y si Loyola no fuera el único? Pues bien, el café volvió a estar listo y decidimos ampliar la búsqueda.
 
@@ -22,7 +23,7 @@ Las coincidencias en los resultados de Google sirvieron como punto de partida, n
 
 ## Museo Nacional de Historia Natural
 
-![Resultado indexado](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/museo-google.webp?raw=true)
+![Resultado indexado](/images/museo-google.webp)
 
 La ruta destinada a planificar una visita al museo aparecía asociada a DEWASULTAN. La copia del HTML de esa página confirma que el título promocional no estaba únicamente en Google:
 
@@ -39,9 +40,9 @@ El título habla de tragamonedas, juegos y premios, no de una visita al museo. E
 
 La segunda etiqueta indica la dirección de referencia principal. La primera vincula una ruta adicional del mismo dominio. Ambas son tecnologías legítimas; lo anómalo es su asociación con el contenido de apuestas que observamos.
 
-![Contenido promocional](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/museo-casino.webp?raw=true)
+![Contenido promocional](/images/museo-casino.webp)
 
-![Página de apuestas](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/museo-amp.webp?raw=true)
+![Página de apuestas](/images/museo-amp.webp)
 
 **Evidencias públicas:**
 
@@ -55,7 +56,7 @@ La asociación de contenido comercial con una dirección institucional puede bus
 
 ## Ayuntamiento Municipal de Montecristi
 
-![Publicación GACOR 4D](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/montecristi.webp?raw=true)
+![Publicación GACOR 4D](/images/montecristi.webp)
 
 En este caso no desapareció el portal de transparencia. El menú institucional permanecía y, dentro de él, encontramos una publicación titulada GACOR 4D. El código fuente conserva el título y enlaces promocionales hacia un dominio académico indonesio. Aquí el contenido de apuestas aparece como una publicación más del portal, sin necesidad de sustituir todo el sitio.
 
@@ -82,7 +83,7 @@ La conclusión de este caso se sustenta en la captura y el HTML conservados. El 
 
 ## Centro Comunitario El Café
 
-![Aula virtual](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/elcafe.webp?raw=true)
+![Aula virtual](/images/elcafe.webp)
 
 En Moodle encontramos el mismo encabezado promocional BEM4D en el listado de cursos y en la recuperación de contraseña. Al comparar sus HTML, este fragmento aparece literalmente en los dos documentos:
 
@@ -157,7 +158,7 @@ La respuesta HTTP del documento principal, el título registrado, la captura del
 
 ## Alarmtech: el mismo código, otra puerta de entrada
 
-![Resultado indexado de Alarmtech](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/alarmtech-google.webp?raw=true)
+![Resultado indexado de Alarmtech](/images/alarmtech-google.webp)
 
 La página de contacto de Alarmtech, una empresa dedicada a soluciones de seguridad, aparecía en Google asociada a apuestas. El HTML confirmó la presencia de palabras clave ocultas y una redirección selectiva.
 
@@ -221,7 +222,7 @@ La pestaña **Redirects** del escaneo de URLScan del 26 de diciembre de 2026 doc
 
 Desde ese intermediario se produjeron varias respuestas HTTP 302 y 307, alternando entre `www.alexis17oats[.]com`, `www.alexis17yao[.]com` y el propio intermediario. La URL efectiva fue `www.alexis17oats[.]com/register`. Las rutas de registro incluían el mismo parámetro de referencia, omitido en el diagrama.
 
-![Cadena de redirecciones confirmada de Alarmtech](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/alarmtech-flujo-confirmado.webp?raw=true)
+![Cadena de redirecciones confirmada de Alarmtech](/images/alarmtech-flujo-confirmado.webp)
 
 *Flujo observado en el historial de navegación y la cadena HTTP de URLScan. Las direcciones externas están neutralizadas.*
 
@@ -262,11 +263,11 @@ https://urlscan.io/result/01a2b4c8-7242-73f0-a134-ead8140b7da2/
 
 ## Patagonia Grill: una redirección fuera del patrón de apuestas
 
-![Historial de redirecciones](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/patagonia-redirects.webp?raw=true)
+![Historial de redirecciones](/images/patagonia-redirects.webp)
 
 La captura de URLScan muestra dos respuestas HTTP 301 consecutivas. A diferencia de Idiomas en Loyola, aquí la navegación cambia por respuestas HTTP, no por el script JavaScript que analizamos en el capítulo anterior. La secuencia observada fue Patagonia Grill → `tatraforell[.]ee/index.html?/el-restaurant/` → `whitepages[.]ee/linkedin/`. El dominio intermediario conserva la ruta original como parte de su URL.
 
-![Cadena de redirección](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/redirect-chain.png?raw=true)
+![Cadena de redirección](/images/redirect-chain.png)
 
 **Evidencia:** URLScan de Patagonia Grill: <https://urlscan.io/result/01a2b4c9-013d-71ff-b82d-cd45c3fc52fb/>. La IP observada fue `188.114.97.3`; una IP compartida de CDN no identifica al operador. La evidencia acredita una redirección externa. Como no incluye contenido de apuestas ni otro indicador de Gambling SEO, este caso queda fuera del conjunto de nueve entidades documentadas por ese patrón. Se presenta por separado como un hallazgo de navegación anómala.
 

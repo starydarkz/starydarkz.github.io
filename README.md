@@ -112,10 +112,28 @@ description: "Descripción corta para la tarjeta"
 cover: "/images/posts/nombre.png"   # opcional
 categories: ["Web"]                  # Web|Malware|Red Team|CTF|Crypto|Network
 tags: ["waf", "bypass", "sqli"]
-readtime: "10"
+# series: "Black Hat SEO"
+# chapter: 1
+# readtime: 10
 featured: false                      # true = aparece en el banner principal
 ---
 ```
+
+### Lectura y evidencias
+
+Hugo calcula el tiempo de lectura. Usa `readtime` solo para reemplazar la estimación. Para conectar capítulos, escribe el mismo valor de `series` y un número entero distinto en `chapter`. El índice se genera a partir de los encabezados de nivel 2 y 3. La plantilla ya incluye el título principal.
+
+Guarda las imágenes propias en `static/images/` y enlázalas desde `/images/`. El visor abre el original. Puedes usar Markdown estándar o estos componentes.
+
+```md
+{{< evidence src="/images/hidden-links.png" title="Contenido visible frente al HTML" alt="Comparación entre los enlaces visibles y el código de la página" >}}
+
+{{< ioc type="Dominio" value="example[.]org" context="Ejemplo de formato" >}}
+
+{{< mitre id="T1491.002" title="External Defacement" >}}
+```
+
+El botón de copia conserva el valor del indicador tal como lo escribiste. Los bloques de código con triple comilla invertida reciben un botón de copia automáticamente.
 
 ### Nuevo proyecto
 
@@ -187,7 +205,8 @@ starydarkz-blog/
 │       └── posts/               ← imágenes de portada de posts
 ├── themes/starfield/
 │   ├── layouts/                 ← plantillas HTML
-│   └── static/
+│   ├── static/fonts/            ← fuentes locales y licencias
+│   └── assets/
 │       ├── css/                 ← estilos
 │       └── js/                  ← scripts
 └── .github/workflows/deploy.yml ← CI/CD automático

@@ -3,10 +3,11 @@ title: "Ransomware Deep Dive Capitulo 3: La evolucion del ransomware, generacion
 date: 2026-05-08
 draft: false
 description: "La evolucion del ransomware, generaciones"
-cover: "https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/portada_cap3_serieransomware.png?raw=true"
-categories: ["Serie de Investigacion"]
+cover: "/images/portada_cap3_serieransomware.png"
+categories: ["Serie de Investigación"]
 tags: ["Serie:Ransomware Deep Dive"]
-readtime: "5"
+series: "Ransomware Deep Dive"
+chapter: 3
 featured: false
 ---
 

@@ -3,21 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ if .IsHome }}{{ .Site.Title }} — {{ .Site.Params.tagline }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+  <title>{{ if .IsHome }}{{ .Site.Title }} — Investigaciones de ciberseguridad{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
   <meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
   <meta property="og:title" content="{{ .Title }}">
   <meta property="og:description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
   {{ with .Params.cover }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Kalam:wght@300;400;700&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
-  {{ if .IsHome }}<link rel="stylesheet" href="{{ "css/home.css" | relURL }}">{{ end }}
-  {{ if eq .Type "posts" }}<link rel="stylesheet" href="{{ "css/blog.css" | relURL }}">{{ end }}
-  {{ if eq .Layout "about" }}<link rel="stylesheet" href="{{ "css/about.css" | relURL }}">{{ end }}
-  {{ if eq .Type "proyectos" }}<link rel="stylesheet" href="{{ "css/proyectos.css?v=2" | relURL }}">{{ end }}
+  {{ range slice "nunito-latin-wght-normal" "kalam-latin-700-normal" }}
+  <link rel="preload" as="font" href="/fonts/{{ . }}.woff2" type="font/woff2" crossorigin>
+  {{ end }}
+  {{ $styles := slice (resources.Get "css/main.css") }}
+  {{ if .IsHome }}{{ $styles = $styles | append (resources.Get "css/home.css") }}{{ end }}
+  {{ if or (eq .Type "posts") (in (slice "term" "taxonomy") .Kind) }}{{ $styles = $styles | append (resources.Get "css/blog.css") }}{{ end }}
+  {{ if eq .Type "proyectos" }}{{ $styles = $styles | append (resources.Get "css/proyectos.css") }}{{ end }}
+  {{ $styles = $styles | append (resources.Get "css/reading.css") }}
+  {{ $bundle := $styles | resources.Concat (printf "css/site-%s-%s.css" .Kind .Type) | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $bundle.RelPermalink }}">
   <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">✦</text></svg>'>
-  {{ with .Site.Params.googleAnalytics }}
+    <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta name="twitter:card" content="{{ if .Params.cover }}summary_large_image{{ else }}summary{{ end }}">
+  {{ if and .IsPage (eq .Section "posts") }}
+  <meta property="og:type" content="article">
+  <meta name="author" content="{{ .Site.Params.author }}">
+  {{ $schema := dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "description" .Description "url" .Permalink "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02") "author" (dict "@type" "Person" "name" .Site.Params.author) }}
+  {{ with .Params.cover }}{{ $schema = merge $schema (dict "image" (. | absURL)) }}{{ end }}
+  <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+  {{ else }}<meta property="og:type" content="website">{{ end }}
+
+  {{ if hugo.IsProduction }}{{ with .Site.Params.googleAnalytics }}
   <script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -26,4 +39,4 @@
     gtag('config', '{{ . }}');
   </script>
   {{ end }}
-</head>
+{{ end }}</head>

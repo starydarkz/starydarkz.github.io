@@ -3,10 +3,11 @@ title: "Ransomware Deep Dive Capitulo 1: Fundamentos de que es el Ransomware"
 date: 2026-05-04
 draft: false
 description: "Fundamentos de que es el Ransomware"
-cover: "https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/portada_cap1_serieransomware.png?raw=true"
-categories: ["Serie de Investigacion"]
+cover: "/images/portada_cap1_serieransomware.png"
+categories: ["Serie de Investigación"]
 tags: ["Serie:Ransomware Deep Dive"]
-readtime: "3"
+series: "Ransomware Deep Dive"
+chapter: 1
 featured: false
 ---
 
@@ -50,4 +51,4 @@ Durante esta serie nos estaremos enfocando en los ransomware de tipo de cifrado 
 
 La mayoria de amenazas de este tipo siguen un proceso de 3 pasos:
 
-![ProcesoRansomware](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/procesoransom001.png?raw=true)
+![ProcesoRansomware](/images/procesoransom001.png)

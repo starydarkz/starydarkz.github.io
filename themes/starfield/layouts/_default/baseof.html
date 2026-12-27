@@ -8,7 +8,7 @@
     </main>
     {{ partial "footer.html" . }}
   </div>
-  <script src="{{ "js/stars.js" | relURL }}"></script>
-  <script src="{{ "js/main.js" | relURL }}"></script>
+  <script defer src="{{ (resources.Get "js/stars.js" | minify | fingerprint).RelPermalink }}"></script>
+  <script defer src="{{ (resources.Get "js/main.js" | minify | fingerprint).RelPermalink }}"></script>
 </body>
 </html>

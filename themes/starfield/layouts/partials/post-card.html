@@ -1,15 +1,15 @@
 {{ $cat := index .Params.categories 0 | default "Web" }}
 {{ $catSlug := $cat | lower | replaceRE " " "" }}
 <a href="{{ .RelPermalink }}" class="post-card"
-   data-cat="{{ $catSlug }}"
+   data-series="{{ .Params.series | default "" | lower }}" data-cat="{{ $catSlug }}"
    data-tags="{{ delimit (.Params.tags | default slice) "," | lower }}"
    data-title="{{ .Title | lower }}"
    data-desc="{{ .Params.description | default "" | lower }}"
    data-date="{{ .Date.Format "2006-01-02" }}"
-   data-rt="{{ .Params.readtime | default 5 }}">
+   data-rt="{{ .Params.readtime | default .ReadingTime }}">
   <div class="post-card-img post-img-{{ $catSlug }}">
     {{ with .Params.cover }}
-      <img src="{{ . }}" alt="{{ $.Title }}" loading="lazy">
+      {{ partial "image.html" (dict "src" . "alt" "" "card" true) }}
     {{ else }}
       <span class="post-card-emoji">
         {{ if eq $cat "Web" }}🔐
@@ -25,13 +25,13 @@
     <span class="post-card-tag tag-{{ $catSlug }}">{{ $cat }}</span>
   </div>
   <div class="post-card-body">
-    <div class="post-card-date">{{ .Date.Format "2006-01-02" }}</div>
-    <h3 class="post-card-title">{{ .Title }}</h3>
+    <div class="post-card-date">{{ time.Format "2 January 2006" .Date }}</div>
+    <h2 class="post-card-title">{{ .Title }}</h2>
     <p class="post-card-desc">{{ .Params.description }}</p>
   </div>
   <div class="post-card-footer">
     <div class="post-card-meta">
-      <span class="post-card-readtime">{{ .Params.readtime }} min</span>
+      <span class="post-card-readtime">{{ .Params.readtime | default .ReadingTime }} min</span>
       <div class="post-card-tags">
         {{ range first 2 (.Params.tags | default slice) }}
         <span class="ptag">{{ . }}</span>

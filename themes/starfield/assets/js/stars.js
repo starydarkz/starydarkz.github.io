@@ -4,14 +4,15 @@
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
 
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame, last = 0;
   function resize() {
     canvas.width  = window.innerWidth;
     canvas.height = window.innerHeight;
   }
   resize();
-  window.addEventListener('resize', resize);
 
-  const STAR_COUNT = 280;
+  const STAR_COUNT = innerWidth < 700 ? 95 : 220;
   const stars = Array.from({ length: STAR_COUNT }, () => ({
     x:     Math.random() * canvas.width,
     y:     Math.random() * canvas.height,
@@ -81,8 +82,30 @@
         shoots.splice(i, 1);
       }
     }
-
-    requestAnimationFrame(draw);
   }
-  draw();
+  function tick(now) {
+    if (now - last >= (innerWidth < 700 ? 50 : 33)) {
+      draw();
+      last = now;
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  function resume() {
+    cancelAnimationFrame(frame);
+    if (document.hidden) return;
+    draw();
+    if (!motion.matches) frame = requestAnimationFrame(tick);
+  }
+  window.addEventListener('resize', () => {
+    const w = canvas.width, h = canvas.height;
+    resize();
+    for (const star of stars) {
+      star.x *= canvas.width / (w || 1);
+      star.y *= canvas.height / (h || 1);
+    }
+    resume();
+  });
+  document.addEventListener('visibilitychange', resume);
+  motion.addEventListener('change', resume);
+  resume();
 })();

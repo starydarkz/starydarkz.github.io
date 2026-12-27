@@ -6,7 +6,7 @@
     <h1>El <span class="accent">blog</span></h1>
     <p>Investigaciones, writeups, análisis de malware y técnicas de red team. Todo documentado desde la trinchera.</p>
     <div class="blog-stats">
-      <div class="bstat"><strong>{{ len .Site.RegularPages }}</strong> posts</div>
+      <div class="bstat"><strong>{{ len (where .Site.RegularPages "Section" "posts") }}</strong> posts</div>
       <div class="bstat"><strong>{{ len .Site.Taxonomies.tags }}</strong> tags</div>
     </div>
   </div>
@@ -15,8 +15,8 @@
   <div class="search-wrap">
     <div class="search-box">
       <span class="search-icon">⌕</span>
-      <input class="search-input" id="search-input" type="text" placeholder="buscar investigaciones, técnicas, herramientas...">
-      <span class="search-clear" id="search-clear">✕ limpiar</span>
+      <input class="search-input" id="search-input" aria-label="Buscar investigaciones" type="search" placeholder="buscar investigaciones, técnicas, herramientas...">
+      <button class="search-clear" id="search-clear">✕ limpiar</button>
     </div>
     <div class="search-hint">// busca por título, descripción o tag</div>
   </div>
@@ -25,17 +25,8 @@
   <div class="filters-row">
     <span class="filter-label">series</span>
     <button class="filter-btn filter-all active" data-tag="all">✦ todos</button>
-    {{ $seenSeries := newScratch }}
-    {{ range .Site.RegularPages }}
-    {{ range .Params.tags }}
-    {{ $tag := . | lower }}
-    {{ if hasPrefix $tag "serie:" }}
-    {{ if not ($seenSeries.Get $tag) }}
-    <button class="filter-btn tag-item filter-series" data-tag="{{ $tag }}">{{ . }}</button>
-    {{ $seenSeries.Set $tag true }}
-    {{ end }}
-    {{ end }}
-    {{ end }}
+    {{ range (where .Site.RegularPages "Section" "posts").GroupByParam "series" }}
+    <button class="filter-btn filter-series" data-tag="{{ lower .Key }}">{{ .Key }}</button>
     {{ end }}
   </div>
 
@@ -54,26 +45,26 @@
       {{ end }}
       {{ end }}
       {{ range $name, $count := $postTags }}
-      <span class="tag-item" data-tag="{{ $name }}">
+      <button class="tag-item" data-tag="{{ $name }}">
         {{ $name }}<span class="tag-count">{{ $count }}</span>
-      </span>
+      </button>
       {{ end }}
     </div>
   </div>
 
   <!-- RESULTS COUNT -->
   <div class="results-row">
-    <div class="results-info">mostrando <span id="result-count">{{ len .Pages }}</span> resultados</div>
-    <select class="sort-select" id="sort-select">
+    <div aria-live="polite" class="results-info">mostrando <span id="result-count">{{ len .Pages }}</span> resultados</div>
+    <select aria-label="Ordenar artículos" class="sort-select" id="sort-select">
       <option value="newest">// más recientes</option>
       <option value="oldest">// más antiguos</option>
       <option value="readtime">// lectura rápida</option>
     </select>
   </div>
 
-  <!-- POSTS GRID — embeds JSON data for JS filtering -->
+  <!-- POSTS GRID -->
   <div class="posts-grid" id="posts-grid">
-    {{ range .Paginator.Pages }}
+    {{ range where .RegularPages "Section" "posts" }}
       {{ partial "post-card.html" . }}
     {{ end }}
   </div>
@@ -83,9 +74,6 @@
     <div class="no-results-text">sin resultados en el cosmos</div>
     <div class="no-results-sub">// intenta con otras palabras o limpia los filtros</div>
   </div>
-
-  {{ template "_internal/pagination.html" . }}
-
 </div>
-<script src="{{ "js/blog.js" | relURL }}"></script>
+<script defer src="{{ (resources.Get "js/blog.js" | minify | fingerprint).RelPermalink }}"></script>
 {{ end }}

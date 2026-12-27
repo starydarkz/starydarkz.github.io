@@ -3,14 +3,15 @@ title: "Black Hat SEO: apostando con la confianza de las instituciones dominican
 date: 2026-12-26
 draft: false
 description: "Capítulo I — El negocio de la confianza ajena"
-cover: "https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/black_hat_SEO.webp?raw=true"
+cover: "/images/black_hat_SEO.webp"
 categories: ["Serie de Investigación"]
 tags: ["Gambling SEO", "Black Hat SEO", "SEO Cloaking", "Ciberseguridad", "República Dominicana"]
-readtime: "15"
+series: "Black Hat SEO"
+chapter: 1
 featured: false
 ---
 
-# Capítulo I — El negocio de la confianza ajena
+**Capítulo I — El negocio de la confianza ajena**
 
 Parece que algunas instituciones educativas de República Dominicana decidieron diversificar su oferta académica. Ahora, además de aprender matemáticas, informática e idiomas, aparentemente también puedes aprender a ganar el jackpot. Y todo sin salir de un dominio institucional xd.
 
@@ -20,7 +21,7 @@ Entramos en `secundaria.ipl.edu.do`, como cualquier usuario que busca informaci�
 
 Pero en lugar de información académica, lo que encontramos es una página inundada de contenido de apuestas bajo la marca ZONA66: máquinas tragamonedas, promociones y referencias a juegos en línea, todo ello en un idioma distinto al habitual de la institución (indonesio).
 
-![Página web de Secundaria](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/01.webp?raw=true)
+![Página web de Secundaria](/images/01.webp)
 
 ¿Qué hace entonces una página de apuestas dentro de un dominio institucional? ¿Será acaso un caso aislado?
 
@@ -54,7 +55,7 @@ No conocemos el mecanismo de acceso inicial ni el alcance interno, pero lo que s
 
 Al ampliar la revisión a otros servicios del IPL, encontramos un segundo documento promocional, esta vez bajo la marca LANCARTOTO.
 
-![Página web del Portal](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/02.webp?raw=true)
+![Página web del Portal](/images/02.webp)
 
 
 En el portal, la etiqueta `amphtml` indicaba una ubicación externa, bajo `ingatamp[.]online/lancartoto/portal.html`. Su título declaraba LANCARTOTO y la URL indicada como principal correspondía al servicio legítimo.
@@ -110,7 +111,7 @@ setTimeout(go, delay);
 
 Si encuentra una coincidencia, el script termina sin ejecutar la redirección. En caso contrario, programa la ejecución de `go()` después de 1.200 milisegundos (1,2 segundos). Esta función utiliza `window.location.replace(target)` para navegar hacia el dominio externo, sustituyendo la entrada actual del historial del navegador. Por eso, el botón de retroceso no necesariamente devuelve al usuario a la página institucional.
 
-![Flujo de redirección selectiva](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/flujo-idiomas.webp?raw=true)
+![Flujo de redirección selectiva](/images/flujo-idiomas.webp)
 
 *Flujo reconstruido a partir del script original.*
 
@@ -120,7 +121,7 @@ Este comportamiento es consistente con una técnica conocida como **SEO Cloaking
 
 Al acceder al destino definido en `target`, encontramos nuevamente contenido promocional asociado a LANCARTOTO.
 
-![Página externa de destino](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/03.webp?raw=true)
+![Página externa de destino](/images/03.webp)
 
 *Página externa indicada por el script de Idiomas.*
 
@@ -138,7 +139,7 @@ Un monitor que solo comprueba el status HTTP o una prueba de disponibilidad no e
 
 Continuando con la búsqueda de otros servicios del Loyola, encontramos algo curioso. Entre los resultados de Google aparecía `sistemas.ipl.edu.do`, pero esta vez asociado a una marca de apuestas diferente: NAGATOTO.
 
-![Resultado de Google asociado al servicio de Sistemas](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/F20-sistemas-montecristi.webp?raw=true)
+![Resultado de Google asociado al servicio de Sistemas](/images/F20-sistemas-montecristi.webp)
 
 Sin embargo, al acceder directamente a la página, encontramos contenido aparentemente normal. A diferencia de los casos anteriores, no pudimos identificar contenido de apuestas dentro de la página ni confirmar la existencia de algún mecanismo de redirección.
 
@@ -166,7 +167,7 @@ La hipótesis de esta investigación es que **la actividad intenta aprovechar la
 
 Este comportamiento se conoce como *Gambling SEO Spam*. Google documenta técnicas similares en sus [políticas de spam](https://developers.google.com/search/docs/essentials/spam-policies). Las etiquetas de referencia principal y AMP son legítimas; lo anómalo es su asociación con contenido de apuestas ([URL de referencia principal](https://developers.google.com/search/docs/crawling-indexing/canonicalization), [AMP](https://developers.google.com/search/docs/crawling-indexing/amp/enhance-amp)).
 
-![Modelo conceptual del aprovechamiento de la confianza digital](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/D01-seo-modelo.png?raw=true)
+![Modelo conceptual del aprovechamiento de la confianza digital](/images/D01-seo-modelo.png)
 
 *Interpretación del objetivo comercial probable: se observa el contenido y sus vínculos, no se han medido rankings, visitas ni conversiones.*
 

@@ -6,6 +6,7 @@ description: "La evolución del ransomware, Generacion 2005 - 2012 y GPcode"
 cover: "https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/portada_cap5_serieransomware.png?raw=true"
 categories: ["Serie de Investigación"]
 tags: ["Serie:Ransomware Deep Dive"]
-readtime: "15"
+series: "Ransomware Deep Dive"
+chapter: 5
 featured: false
 ---

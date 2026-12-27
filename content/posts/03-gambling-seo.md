@@ -3,14 +3,16 @@ title: "Black Hat SEO: apostando con la confianza de las instituciones dominican
 date: 2026-12-26
 draft: false
 description: "Capítulo III — Backlinks, apuestas y reputación prestada"
-cover: "https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/black_hat_SEO.webp?raw=true"
+cover: "/images/black_hat_SEO.webp"
 categories: ["Serie de Investigación"]
 tags: ["Gambling SEO", "Black Hat SEO", "SEO Cloaking", "Ciberseguridad", "República Dominicana"]
-readtime: "12"
+series: "Black Hat SEO"
+chapter: 3
+aliases: ["/posts/03-gambling-seo-/"]
 featured: false
 ---
 
-# Capítulo III — Backlinks, apuestas y reputación prestada
+**Capítulo III — Backlinks, apuestas y reputación prestada**
 
 El capítulo anterior nos mostró cómo una página educativa, gubernamental o comercial podía terminar promocionando apuestas. Algunos casos eran visibles desde el primer momento; otros desviaban la navegación.
 
@@ -20,7 +22,7 @@ La pregunta ya no es únicamente cómo se alteró una web, sino qué relaciones 
 
 ## Ministerio de Salud Pública: lo que no se ve
 
-![Resultado de Google](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/msp-google.webp?raw=true)
+![Resultado de Google](/images/msp-google.webp)
 
 Al acceder a la Revista Dominicana de Salud Pública encontramos una página aparentemente normal. Su contenido científico, los menús y la información institucional permanecían disponibles. Sin embargo, Google mostraba referencias a sitios de apuestas. ¿De dónde estaba obteniendo esa información si no aparecía en la página?
 
@@ -67,7 +69,7 @@ A diferencia de Loyola, aquí no era necesario sustituir la página instituciona
 
 Este patrón se conoce como **Hidden Link Injection**: SEO Spam mediante enlaces ocultos dentro de páginas legítimas.
 
-![Contenido visible frente al HTML](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/hidden-links.png?raw=true)
+{{< evidence src="/images/hidden-links.png" title="Contenido visible frente al HTML" >}}
 
 En total, identificamos **43 enlaces asociados a mecanismos de ocultamiento**, incluyendo dos direcciones malformadas. Algunos apuntaban hacia sitios comerciales y otros hacia dominios de instituciones extranjeras. Los destinos se documentan como referencias externas de la página alterada, sin clasificarlos como víctimas adicionales.
 
@@ -83,11 +85,11 @@ La monitorización de disponibilidad no basta. Es necesario complementar estos c
 
 **Evidencia pública:**
 
-https://urlscan.io/result/01a2b4bd-d2eb-75fc-b194-2df3b3ad99ac/
+[Escaneo de URLScan · 01a2b4bd](https://urlscan.io/result/01a2b4bd-d2eb-75fc-b194-2df3b3ad99ac/)
 
 ## UASD: una recuperación de contraseña con enlaces inesperados
 
-![Resultado indexado de UASD](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/uasd-google.webp?raw=true)
+![Resultado indexado de UASD](/images/uasd-google.webp)
 
 ¿Qué tienen que ver las tragamonedas con recuperar la contraseña de un servicio de admisiones universitarias? Aparentemente, nada. Sin embargo, entre los resultados de Google asociados a `citasadmisiones.uasd.edu.do/web/user/password` encontramos términos como `slot gacor`, `hiatoto` y `nobu 99`.
 
@@ -150,7 +152,7 @@ La ubicación del bloque dentro de `field--name-body` orienta la revisión defen
 
 **Evidencia pública:**
 
-https://urlscan.io/result/01a2b4c6-62a2-73b3-8618-4406ab6d7189/
+[Escaneo de URLScan · 01a2b4c6](https://urlscan.io/result/01a2b4c6-62a2-73b3-8618-4406ab6d7189/)
 
 ## Control Engineering: publicidad fuera de la pantalla
 
@@ -184,19 +186,19 @@ A diferencia de Alarmtech, que acumula enlaces hacia su propia página, aquí el
 
 **Evidencia pública:**
 
-https://urlscan.io/result/01a2b4c9-1b6f-733c-bc2f-983ab09c4fbd/
+[Escaneo de URLScan · 01a2b4c9](https://urlscan.io/result/01a2b4c9-1b6f-733c-bc2f-983ab09c4fbd/)
 
 ## Siguiendo los enlaces, no las suposiciones
 
 Tras documentar los casos de los tres capítulos, volvimos a los enlaces encontrados en Loyola. Buscábamos relaciones reproducibles entre las marcas, sus destinos y el código utilizado.
 
-![Correlación documental de infraestructura y marcas](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/D03-correlacion.png?raw=true)
+![Correlación documental de infraestructura y marcas](/images/D03-correlacion.png)
 
 *Las conexiones representan relaciones observadas o coincidencias promocionales, no una atribución de identidad.*
 
 En Secundaria encontramos referencias a ZONA66 y a `zona66[.]com`. Durante la revisión también identificamos una página externa bajo `zona66a24[.]lol`, cuyo contenido incluía canales de soporte y enlaces alternativos de la marca. El escaneo histórico está disponible en:
 
-<https://urlscan.io/result/019e200b-d255-73af-ba35-9338ea0db546/>
+[Escaneo de URLScan · 019e200b](https://urlscan.io/result/019e200b-d255-73af-ba35-9338ea0db546/)
 
 En Portal e Idiomas encontramos referencias a `ingatamp[.]online`. La página de destino de Idiomas incluía 13 enlaces hacia `pusatrestaurant[.]com/lancartoto/`. Esta relación es más concreta que una coincidencia de nombres: está presente en el código fuente. Es una correlación documental, no una atribución de autoría.
 
@@ -208,7 +210,7 @@ En el primer capítulo, la página promocional asociada a Loyola nos condujo a e
 
 En los HTML analizados, el destino `pusatrestaurant[.]com/lancartoto/` había aparecido repetidamente. Al revisar una publicación promocional en Telegram, encontramos esa misma ruta bajo la marca LANCARTOTO.
 
-![Mensaje promocional de LANCARTOTO con el mismo dominio encontrado en Loyola](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/telegram-enlace-pusatrestaurant.webp?raw=true)
+![Mensaje promocional de LANCARTOTO con el mismo dominio encontrado en Loyola](/images/telegram-enlace-pusatrestaurant.webp)
 
 *Captura de un mensaje promocional de Telegram. Se conserva el dominio y la ruta para compararlos con el HTML del primer capítulo; se han ocultado los prefijos de URL y recortado el resto de la conversación.*
 
@@ -218,7 +220,7 @@ Esta coincidencia es significativa: la misma dirección que encontramos en la p�
 
 La búsqueda de `zona66` dentro del grupo denominado **GROUP OFFICIAL LANCARTOTO** mostraba **1,681 mensajes encontrados**, según el contador de Telegram en el momento de la captura.
 
-![Búsqueda de ZONA66 en el grupo de LANCARTOTO](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/telegram-zona66-lancartoto.webp?raw=true)
+![Búsqueda de ZONA66 en el grupo de LANCARTOTO](/images/telegram-zona66-lancartoto.webp)
 
 *La captura muestra el contador de resultados y un mensaje que utiliza LANCARTOTO en el encabezado mientras promociona eventos de ZONA66 en el cuerpo. Se ocultó el enlace acortado y se recortaron las conversaciones personales.*
 
@@ -268,7 +270,7 @@ Los siguientes indicadores sirven para contextualizar búsquedas defensivas. Los
 
 | Indicador | Contexto |
 |---|---|
-| `ingatamp[.]online/lancartoto/loyola.html` | Destino del script de Idiomas |
+| {{< ioc type="URL" value="ingatamp[.]online/lancartoto/loyola.html" >}} | Destino del script de Idiomas |
 | `ingatamp[.]online/lancartoto/portal.html` | Referencia AMP de Portal |
 | `pusatrestaurant[.]com/lancartoto/` | Destino de enlaces promocionales |
 | `zona66[.]com` / `zona66a24[.]lol` | Referencias asociadas a ZONA66 |
@@ -288,7 +290,7 @@ Los siguientes indicadores sirven para contextualizar búsquedas defensivas. Los
 
 | Técnica o comportamiento | Aplicación observada |
 |---|---|
-| External Defacement — [T1491.002](https://attack.mitre.org/techniques/T1491/002/) | Alteración visible de contenido institucional; correspondencia descriptiva, no prueba de intención de impacto |
+| External Defacement — {{< mitre id="T1491.002" >}} | Alteración visible de contenido institucional; correspondencia descriptiva, no prueba de intención de impacto |
 | SEO Cloaking | Redirección selectiva por User-Agent en Idiomas y Alarmtech |
 | Hidden links / hidden text | Enlaces ocultos mediante CSS en MSP, UASD, Alarmtech y Control Engineering |
 | Keyword stuffing | Acumulación de términos y enlaces promocionales en Alarmtech |
@@ -300,11 +302,11 @@ Las TTP se limitan a los comportamientos observados externamente. La investigaci
 
 ## Referencias y alcance
 
-- Políticas de spam de Google: <https://developers.google.com/search/docs/essentials/spam-policies>
-- Problemas de seguridad en Search Console: <https://support.google.com/webmasters/answer/9044101?hl=es>
-- ADEX, abuso de dominios de confianza en iGaming: <https://adex.com/blog/abuse-of-trusted-domains-in-igaming/>
-- Banco de Indonesia, WP-14-2025: <https://www.bi.go.id/id/publikasi/kajian/Documents/WP-14-2025.pdf>
-- Advertencia dominicana sobre publicidad engañosa: <https://www.casinos.gob.do/wp-content/uploads/2026/01/MHE-2026-001917-Aviso-de-Advertencia-Publicidad-enganosa-en-plataformas-digitales.pdf>
+- [Políticas de spam de Google](https://developers.google.com/search/docs/essentials/spam-policies)
+- [Problemas de seguridad en Search Console](https://support.google.com/webmasters/answer/9044101?hl=es)
+- [ADEX, abuso de dominios de confianza en iGaming](https://adex.com/blog/abuse-of-trusted-domains-in-igaming/)
+- [Banco de Indonesia, WP-14-2025](https://www.bi.go.id/id/publikasi/kajian/Documents/WP-14-2025.pdf)
+- [Advertencia dominicana sobre publicidad engañosa](https://www.casinos.gob.do/wp-content/uploads/2026/01/MHE-2026-001917-Aviso-de-Advertencia-Publicidad-enganosa-en-plataformas-digitales.pdf)
 
 La investigación se circunscribe a observación externa, HTML conservado, capturas y escaneos históricos. No se realizaron pruebas de explotación ni se accedió a registros internos. Los hallazgos describen el estado observado en las fechas de recopilación; no representan una evaluación del estado actual de los servicios ni una atribución de responsabilidad.
 

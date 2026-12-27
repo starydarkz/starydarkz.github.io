@@ -2,7 +2,8 @@ baseURL = "https://0xdarkz.com/"
 languageCode = "es-419"
 title = "0xdarkz"
 theme = "starfield"
-paginate = 9
+defaultContentLanguage = "es"
+ignoreFiles = ["(?i)LEEME[.]md$"]
 enableRobotsTXT = true
 enableEmoji = true
 
@@ -50,5 +51,8 @@ enableEmoji = true
     unsafe = true
 
 [outputs]
-  home    = ["HTML", "RSS", "JSON"]
+  home    = ["HTML", "RSS"]
   section = ["HTML", "RSS"]
+[[module.mounts]]
+  source = "static/images"
+  target = "assets/images"

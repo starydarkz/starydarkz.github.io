@@ -3,14 +3,15 @@ title: "Serie Analisis de Phishing: Capitulo 1"
 date: 2026-09-24
 draft: false
 description: "Cómo una ''multa de RD$ 430'' esconde un panel operado por humanos 💀, tráfico cifrado por WebSocket y pantallas falsas de 3-D Secure — y cómo lo desciframos."
-cover: "https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/image008.png?raw=true"
+cover: "/images/image008.png"
 categories: ["Phishing"]
 tags: ["Serie:Investigacion Phishing"]
-readtime: "1"
+series: "Investigación de phishing"
+chapter: 1
 featured: false
 ---
 
-# Multas falsas de la PGR: disección de un kit de smishing que roba tarjetas en tiempo real
+**Multas falsas de la PGR: disección de un kit de smishing que roba tarjetas en tiempo real**
 
 *Cómo una "multa de RD$ 430" esconde un panel operado por humanos 💀, tráfico cifrado por WebSocket y pantallas falsas de 3-D Secure — y cómo lo desciframos.*
 
@@ -18,7 +19,7 @@ Así empieza este primer capítulo de la serie **Analizando Phishings**. Todo co
 
 Como ciudadano decente, sabia que habia un error, pues en mi conocimiento no me han puesto ninguna multa xd. Ademas, viendo la URL ya podemos darnos cuenta de que es una pagina falsa, tipico comportamiento de phishing.
 
-![SMS NOTIFICATION](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/image002.png?raw=true)
+![SMS NOTIFICATION](/images/image002.png)
 
 Así que decidí iniciar una investigación del funcionamiento de esta página maliciosa. A continuación se detallan los resultados.
 
@@ -41,17 +42,17 @@ Así que decidí iniciar una investigación del funcionamiento de esta página m
 El dominio `multaspgr[.]top` imita al portal legítimo de consulta de multas (`multas.pgr.gob.do`): se quitan los puntos y el dominio gubernamental se cambia por `.top`, un TLD barato y muy usado en campañas masivas.
 
 Página falsa:
-![Phishing Page](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/image003.png?raw=true)
+![Phishing Page](/images/image003.png)
 
 Página real:
-![Secure Page](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/image004.png?raw=true)
+![Secure Page](/images/image004.png)
 
 Se registró el **20 de septiembre de 2026** (registrado por GLOBAL ASSET DOMAINS INC., con datos ocultos) y ese mismo día ya tenía certificado TLS. Cuando lo analizamos, tenía **dos días de vida**: estas campañas rotan dominios constantemente para esquivar bloqueos.
 
 {{< alert type="info" title="Nota Técnica: perspectiva forense" >}}
 Usando herramientas como https://web-check.xyz podemos realizar diversos análisis de la página y resumirlos en widgets. En este caso, nos permitió determinar cuándo se creó el dominio y cuándo expira. Normalmente, los dominios recién creados son más sospechosos porque suelen estar pensados para campañas de phishing de corta duración.
 
-![Tool 1](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/image005.png?raw=true)
+![Tool 1](/images/image005.png)
 {{< /alert >}}
 
 
@@ -192,11 +193,11 @@ Al cargar, el kit genera un UUID para la víctima, lo guarda (cifrado) en `local
 
 Aqui es donde se pone interesante, porque cuando vemos todas las conexiones que realiza la WEB, no vemos peticiones externas, pero este ultimo si nos parece interesante:
 
-![Any.run Analisis 1](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/image006.png?raw=true)
+![Any.run Analisis 1](/images/image006.png)
 
 Al analizar el trafico HTTP podemos ver una comunicacion mediante websocket y todo esta cifrado:
 
-![Any.run Analisis 2](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/image007.png?raw=true)
+![Any.run Analisis 2](/images/image007.png)
 
 Cada mensaje viaja como un evento Socket.IO:
 

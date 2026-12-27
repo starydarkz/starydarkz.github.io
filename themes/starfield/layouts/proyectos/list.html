@@ -66,5 +66,5 @@
   </div>
 
 </div>
-<script src="{{ "js/proyectos.js" | relURL }}"></script>
+<script defer src="{{ (resources.Get "js/proyectos.js" | minify | fingerprint).RelPermalink }}"></script>
 {{ end }}

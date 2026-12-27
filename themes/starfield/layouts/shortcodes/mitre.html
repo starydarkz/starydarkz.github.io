@@ -1,0 +1,1 @@
+{{ $id := .Get "id" }}<a class="technique" href="https://attack.mitre.org/techniques/{{ replace $id "." "/" }}/">{{ $id }}{{ with .Get "title" }} · {{ . }}{{ end }}</a>

@@ -1,47 +1,58 @@
 {{ define "main" }}
-{{ $cat := index .Params.categories 0 | default "Web" }}
-{{ $catSlug := $cat | lower | replaceRE " " "" }}
-<div class="container">
-
-  <article class="single-post">
-    <div class="post-hero">
-      <div class="post-hero-tags">
-        <span class="post-card-tag tag-{{ $catSlug }}">{{ $cat }}</span>
-        {{ range .Params.tags }}
-        <span class="ptag">{{ . }}</span>
-        {{ end }}
-      </div>
-      <h1 class="post-hero-title">{{ .Title }}</h1>
-      <div class="post-hero-meta">
-        <span>📅 {{ .Date.Format "2 January 2006" }}</span>
-        <span>⏱ {{ .Params.readtime }} min de lectura</span>
-        <span>✍ {{ .Site.Params.author }}</span>
-      </div>
+<div class="reading-progress" aria-hidden="true"></div>
+<article class="container single-post">
+  <header class="post-hero">
+    <div class="post-hero-tags">
+      {{ range .Params.categories }}<span class="post-card-tag">{{ . }}</span>{{ end }}
+      {{ range .Params.tags }}<span class="ptag">{{ . }}</span>{{ end }}
     </div>
-
-    {{ with .Params.cover }}
-    <img src="{{ . }}" alt="{{ $.Title }}" class="post-cover">
+    <h1 class="post-hero-title">{{ .Title }}</h1>
+    <div class="post-hero-meta">
+      <span>{{ time.Format "2 January 2006" .Date }}</span>
+      <span>{{ .Params.readtime | default .ReadingTime }} min de lectura</span>
+      <span>{{ .Site.Params.author }}</span>
+    </div>
+  </header>
+  {{ with .Params.cover }}{{ partial "image.html" (dict "src" . "alt" "" "hero" true) }}{{ end }}
+  {{ $group := where .Site.RegularPages "Section" "posts" }}
+  {{ $prev := .PrevInSection }}{{ $next := .NextInSection }}
+  {{ with .Params.series }}
+    {{ $group = sort (where $group "Params.series" .) "Params.chapter" }}
+    {{ $prev = false }}{{ $next = false }}
+    {{ if gt (len $group) 1 }}
+    <details class="chapters">
+      <summary>{{ . }} · Capítulo {{ $.Params.chapter }} de {{ len $group }}</summary>
+      <ol>{{ range $group }}
+        {{ if lt .Params.chapter $.Params.chapter }}{{ $prev = . }}{{ end }}
+        {{ if and (not $next) (gt .Params.chapter $.Params.chapter) }}{{ $next = . }}{{ end }}
+        <li><a href="{{ .RelPermalink }}" {{ if eq . $ }}aria-current="page"{{ end }}>{{ .Title }}</a></li>
+      {{ end }}</ol>
+    </details>
     {{ end }}
-
-    <div class="post-content">
-      {{ .Content }}
-    </div>
-
-    <div class="post-footer-nav">
-      {{ with .PrevInSection }}
-      <a href="{{ .RelPermalink }}" class="post-nav-btn post-nav-prev">
-        <span class="post-nav-label">← anterior</span>
-        <span class="post-nav-title">{{ .Title }}</span>
-      </a>
-      {{ end }}
-      {{ with .NextInSection }}
-      <a href="{{ .RelPermalink }}" class="post-nav-btn post-nav-next">
-        <span class="post-nav-label">siguiente →</span>
-        <span class="post-nav-title">{{ .Title }}</span>
-      </a>
-      {{ end }}
-    </div>
-  </article>
-
-</div>
+  {{ end }}
+  {{ $toc := in .TableOfContents "<a " }}
+  <div class="reader{{ if $toc }} with-index{{ end }}">
+    {{ if $toc }}<details class="contents" open>
+      <summary>En este artículo</summary>
+      {{ .TableOfContents }}
+    </details>{{ end }}
+    <div class="post-content">{{ .Content }}</div>
+  </div>
+  {{ if or $prev $next }}
+  <nav class="post-footer-nav" aria-label="Otras lecturas">
+    {{ with $prev }}<a href="{{ .RelPermalink }}" class="post-nav-btn"><span class="post-nav-label">← Anterior</span><span class="post-nav-title">{{ .Title }}</span></a>{{ end }}
+    {{ with $next }}<a href="{{ .RelPermalink }}" class="post-nav-btn post-nav-next"><span class="post-nav-label">Siguiente →</span><span class="post-nav-title">{{ .Title }}</span></a>{{ end }}
+  </nav>{{ end }}
+</article>
+<dialog id="viewer" aria-label="Visor de evidencias">
+  <div class="viewer-bar">
+    <button data-action="prev" aria-label="Imagen anterior">←</button>
+    <button data-action="next" aria-label="Imagen siguiente">→</button>
+    <button data-action="zoom">Ampliar</button>
+    <button data-action="close" autofocus>Cerrar ×</button>
+  </div>
+  <div class="viewer-stage"><img alt=""></div>
+  <p aria-live="polite"></p>
+</dialog>
+<script defer src="{{ (resources.Get "js/reading.js" | minify | fingerprint).RelPermalink }}"></script>
 {{ end }}

@@ -20,8 +20,8 @@
 
     cards.forEach(card => {
       const tags     = card.dataset.tags || '';
-      const seriesOk = activeSeries === 'all' || tags.includes(activeSeries);
-      const tagOk    = !activeTag || tags.includes(activeTag);
+      const seriesOk = activeSeries === 'all' || card.dataset.series === activeSeries;
+      const tagOk    = !activeTag || tags.split(',').includes(activeTag);
       const searchOk = !q || [
         card.dataset.title || '',
         card.dataset.desc || '',
