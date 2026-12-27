@@ -1,6 +1,13 @@
 ---
-title: "HTTP 200 OK: todo bien, excepto la seguridad"
-status: draft
+title: "Black Hat SEO: apostando con la confianza de las instituciones dominicanas - Capítulo I"
+date: 2026-12-26
+draft: true
+description: "Capítulo I"
+cover: "https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/black_hat_SEO.webp?raw=true"
+categories: ["Serie de Investigación"]
+tags: ["Gambling SEO", "Black Hat SEO", "SEO Cloaking", "Ciberseguridad", "República Dominicana"]
+readtime: "15"
+featured: false
 ---
 
 # HTTP 200 OK: todo bien, excepto la seguridad
