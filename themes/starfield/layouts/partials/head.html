@@ -7,7 +7,7 @@
   <meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
   <meta property="og:title" content="{{ .Title }}">
   <meta property="og:description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
-  {{ with .Params.cover }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
+  {{ with (partial "cover.html" .) }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
   {{ range slice "nunito-latin-wght-normal" "kalam-latin-700-normal" }}
   <link rel="preload" as="font" href="/fonts/{{ . }}.woff2" type="font/woff2" crossorigin>
   {{ end }}
@@ -21,12 +21,12 @@
   <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">✦</text></svg>'>
     <link rel="canonical" href="{{ .Permalink }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  <meta name="twitter:card" content="{{ if .Params.cover }}summary_large_image{{ else }}summary{{ end }}">
+  <meta name="twitter:card" content="{{ if (partial "cover.html" .) }}summary_large_image{{ else }}summary{{ end }}">
   {{ if and .IsPage (eq .Section "posts") }}
   <meta property="og:type" content="article">
   <meta name="author" content="{{ .Site.Params.author }}">
   {{ $schema := dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "description" .Description "url" .Permalink "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02") "author" (dict "@type" "Person" "name" .Site.Params.author) }}
-  {{ with .Params.cover }}{{ $schema = merge $schema (dict "image" (. | absURL)) }}{{ end }}
+  {{ with (partial "cover.html" .) }}{{ $schema = merge $schema (dict "image" (. | absURL)) }}{{ end }}
   <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
   {{ else }}<meta property="og:type" content="website">{{ end }}
 

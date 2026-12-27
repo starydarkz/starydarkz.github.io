@@ -8,7 +8,7 @@
    data-date="{{ .Date.Format "2006-01-02" }}"
    data-rt="{{ .Params.readtime | default .ReadingTime }}">
   <div class="post-card-img post-img-{{ $catSlug }}">
-    {{ with .Params.cover }}
+    {{ with (partial "cover.html" .) }}
       {{ partial "image.html" (dict "src" . "alt" "" "card" true) }}
     {{ else }}
       <span class="post-card-emoji">

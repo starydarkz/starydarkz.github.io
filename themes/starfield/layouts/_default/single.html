@@ -13,7 +13,7 @@
       <span>{{ .Site.Params.author }}</span>
     </div>
   </header>
-  {{ with .Params.cover }}{{ partial "image.html" (dict "src" . "alt" "" "hero" true) }}{{ end }}
+  {{ with (partial "cover.html" .) }}{{ partial "image.html" (dict "src" . "alt" "" "hero" true) }}{{ end }}
   {{ $group := where .Site.RegularPages "Section" "posts" }}
   {{ $prev := .PrevInSection }}{{ $next := .NextInSection }}
   {{ with .Params.series }}

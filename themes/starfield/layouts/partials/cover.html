@@ -1,0 +1,5 @@
+{{ $cover := .Params.cover }}
+{{ if and (not $cover) (in (.Params.categories | default slice) "Novedades") }}
+  {{ $cover = "/images/novedades-0xdarkz.png" }}
+{{ end }}
+{{ return $cover }}
