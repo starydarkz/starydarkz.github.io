@@ -32,7 +32,9 @@ La segunda etiqueta indica la dirección de referencia principal. La primera vin
 
 **Evidencias:** [Ruta de visita](https://urlscan.io/result/01a2b4bc-5569-7180-83c1-b800820d4d5f/) y [ruta AMP](https://urlscan.io/result/01a2b4bc-697d-70ea-847e-6489eead7bc1/). Los identificadores se conservaron durante la investigación; su contenido completo requiere revisión antes de publicar.
 
-**Attacker's Note —** La asociación de contenido comercial con una dirección institucional puede buscar exposición en buscadores. No tenemos mediciones de posicionamiento ni conversiones que demuestren el éxito de esa estrategia.
+{{< alert type="danger" title="Nota Tecnica: Perspectiva del Atacante" >}}
+La asociación de contenido comercial con una dirección institucional puede buscar exposición en buscadores. El patrón es compatible con *parasite SEO* o *doorway pages*: el atacante no necesita controlar el servidor si logra publicar contenido en un CMS, plantilla o campo editable; el dominio institucional aporta rastreo, enlaces y entidad. La monetización esperada es tráfico hacia marcas de apuestas, pero no hay mediciones de ranking, conversión ni identidad del operador.
+{{< /alert >}}
 
 ## Ayuntamiento Municipal de Montecristi
 
@@ -66,7 +68,9 @@ También aparecen enlaces con texto transparente. Entre los destinos figuran dom
 
 ![Contenido visible frente al HTML](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/hidden-links.png?raw=true)
 
-**Forensic Note —** El contenido oculto sigue formando parte del documento recibido. Comparar la respuesta HTTP con lo que muestra el navegador permite identificar diferencias que una captura visual no revela.
+{{< alert type="tip" title="Nota Tecnica: Perspectiva Forense" >}}
+El contenido oculto sigue formando parte del documento recibido. Comparar la respuesta HTTP con lo que muestra el navegador permite identificar diferencias que una captura visual no revela. En este caso, la evidencia útil es el HTML crudo: `display:none`, `overflow:hidden`, texto transparente y enlaces descendientes, no solo el DOM renderizado o la captura.
+{{< /alert >}}
 
 **Evidencia:** [URLScan de la revista](https://urlscan.io/result/01a2b4bd-d2eb-75fc-b194-2df3b3ad99ac/), HTML original y captura indexada.
 
@@ -159,11 +163,9 @@ La captura de URLScan demuestra dos respuestas HTTP 301 consecutivas. El dominio
 
 La diversidad de CMS y mecanismos no respalda por sí sola una atribución común. El idioma indonesio y las marcas permiten caracterizar el mercado aparente; no establecen el país de residencia del intruso. Los estudios de [ADEX](https://adex.com/blog/abuse-of-trusted-domains-in-igaming/) y del [Banco de Indonesia](https://www.bi.go.id/id/publikasi/kajian/Documents/WP-14-2025.pdf) ofrecen contexto comparativo, no una conexión operativa demostrada.
 
-## Defender's Note — Disponibilidad no es integridad
-
-Un monitor HTTP puede indicar que un servicio está disponible mientras su título, enlaces o contenido han cambiado. Para activos autorizados, conviene comparar periódicamente el HTML, los destinos de redirección, las referencias principales y los dominios externos con una línea base. Las palabras clave `slot gacor`, `togel`, `situs slot`, `BEM4D` y `GACOR 4D` sirven como señales de revisión, no como reglas de bloqueo aisladas.
-
-Ante una detección, preservar respuestas HTTP, HTML, capturas y registros de cambios; revisar cuentas administrativas, plugins, plantillas, base de datos y despliegues; corregir el acceso inicial si se identifica y solicitar revisión del índice de búsqueda tras remediar. No eliminar únicamente el texto visible sin investigar su origen.
+{{< alert type="info" title="Nota Tecnica: Perspectiva del Defensor" >}}
+Disponibilidad no es integridad: un monitor HTTP puede devolver 200 mientras el título, los enlaces o el contenido ya fueron alterados. Para activos autorizados, comparar periódicamente HTML, destinos de redirección, `rel="canonical"`, `amphtml`, scripts inline y dominios externos contra una línea base. Las palabras clave `slot gacor`, `togel`, `situs slot`, `BEM4D` y `GACOR 4D` sirven como señales de revisión, no como reglas de bloqueo aisladas. Ante una detección, preservar respuestas HTTP, HTML, capturas y registros de cambios; revisar cuentas administrativas, plugins, plantillas, base de datos y despliegues; corregir el acceso inicial si se identifica y solicitar revisión del índice de búsqueda tras remediar. No eliminar únicamente el texto visible sin investigar su origen.
+{{< /alert >}}
 
 ## Evidencias y límites
 

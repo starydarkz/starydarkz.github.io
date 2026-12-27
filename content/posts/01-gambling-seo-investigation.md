@@ -1,11 +1,11 @@
 ---
-title: "Gambling SEO: apostando con la confianza de las instituciones dominicanas - Cap 1"
+title: "Gambling SEO: apostando con la confianza de las instituciones dominicanas - Capítulo I"
 date: 2026-12-26
 draft: false
 description: "Capítulo I — El negocio de la confianza ajena"
 cover: ""
 categories: ["Serie de Investigación"]
-tags: [""]
+tags: ["Gambling SEO", "Black Hat SEO", "SEO Cloaking", "Ciberseguridad", "República Dominicana"]
 readtime: "15"
 featured: false
 ---
@@ -14,23 +14,23 @@ featured: false
 
 Parece que algunas instituciones educativas de República Dominicana decidieron diversificar su oferta académica. Ahora, además de aprender matemáticas, informática e idiomas, aparentemente también puedes aprender a ganar el jackpot. Y todo sin salir de un dominio institucional xd.
 
-## Todo comenzó con el instituto Loyola
+## Todo comenzó con el Instituto Politécnico Loyola
 
 Entramos en `secundaria.ipl.edu.do`, como cualquier usuario que busca información sobre el Instituto Politécnico Loyola. Es el dominio de su servicio de educación secundaria. Hasta aquí, nada fuera de lo normal.
 
-Pero en lugar de información académica, lo que encontramos es una página inundada de contenido de apuestas bajo la marca ZONA66... máquinas tragamonedas, promociones y referencias a juegos en línea, todo ello en un idioma distinto al habitual de la institución (en indonesio).
+Pero en lugar de información académica, lo que encontramos es una página inundada de contenido de apuestas bajo la marca ZONA66: máquinas tragamonedas, promociones y referencias a juegos en línea, todo ello en un idioma distinto al habitual de la institución (indonesio).
 
-![F14 — Pagina web secundaria.ipl.edu.do](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/01.webp?raw=true)
+![Página web de Secundaria](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/01.webp?raw=true)
 
-¿Qué hace entonces una página de apuestas dentro de un dominio institucional? ¿Sera acaso un caso aislado?
+¿Qué hace entonces una página de apuestas dentro de un dominio institucional? ¿Será acaso un caso aislado?
 
-Justo a tiempo* en ese justo momento el  café acaba de estar listo. Parece que tenemos algo que investigar.
+Justo a tiempo: el café acaba de estar listo. Parece que tenemos algo que investigar.
 
-Empezamos por revisar el código fuente y qué contenido entregaba el sitio y hacia dónde apuntaban sus enlaces.
+Empezamos por revisar el código fuente para entender qué contenido entregaba el sitio y hacia dónde apuntaban sus enlaces.
 
 ### Secundaria: ZONA66
 
-**Evidencia E01 — HTML de Secundaria** (`secundaria.html`, original preservado):
+En el código fuente de Secundaria encontramos lo siguiente:
 
 ```html
 <title>ZONA66: Link Daftar Slot Hoki 777 Games Apk Gratis Download Versi 6.6 Terbaru</title>
@@ -40,19 +40,21 @@ Empezamos por revisar el código fuente y qué contenido entregaba el sitio y ha
 
 El título del documento promociona apuestas y una descarga. La etiqueta `rel="canonical"` señala como URL de referencia principal la del servicio educativo, mientras la etiqueta AMP hace referencia a otra ruta del mismo dominio. El código, por tanto, no solo contiene publicidad: vincula el contenido promocional con la dirección de la institución.
 
-Nota: Por su puesto en cada analisis realizado se dejara links de referencia y las evidencias analizadas, lo bueno del internet es que no borra y se crearon snapshots de los estados actuales al momento d erealizar la investigacion.
+{{< alert type="tip" title="Nota técnica: Perspectiva Forense" >}}
+En cada análisis se conservarán enlaces de referencia, evidencias y snapshots del estado observado. El contenido web puede cambiar o desaparecer. Conservar archivos HTML, capturas y escaneos, junto con su fecha, URL y hash, permite documentar lo observado.
+{{< /alert >}}
 
-**Evidencia U01:** [URLScan de Secundaria](https://urlscan.io/result/01a2a5f9-ac71-736e-a08d-d5814306516d/). 
+**Escaneo de Secundaria:** <https://urlscan.io/result/01a2a5f9-ac71-736e-a08d-d5814306516d/> 
 
-El codigo fuente analizado contiene recursos propios de una plantilla de comercio adaptada y una referencia a `zona66[.]com`. La marca, el contenido y los metadatos constituyen evidencias de una sustitución del contenido esperado. Un recurso de terceros no demuestra que su titular haya sufrido el mismo compromiso.
+El código fuente analizado contiene recursos propios de una plantilla de comercio adaptada y una referencia a `zona66[.]com`. La marca, el contenido y los metadatos constituyen evidencias de una sustitución del contenido esperado. Un recurso de terceros no demuestra que su titular haya sufrido el mismo compromiso.
 
-El mecanismo de acceso inicial y el alcance interno no están determinados, lo que si sabemos es que esto no es para nada normal xd. Nos limitaremos solo a analizar lo que esta expuesto publicamente, desde un punto de vista forense, tener acceso a los equipos afectados y a las bitacoras (logs) pueden ayudar a deterner el alcance, metodo de acceso inicial, desde donde y cuando se realizo esta intrusion o ataque web.
+No conocemos el mecanismo de acceso inicial ni el alcance interno, pero lo que sí sabemos es que esto no es para nada normal xd. Nos limitaremos a analizar lo que está expuesto públicamente. Desde una perspectiva forense, el acceso autorizado a los servidores afectados y sus bitácoras (logs) podría ayudar a determinar el alcance, el método de acceso inicial y cuándo se introdujeron las modificaciones.
 
 ### Portal: otra marca de apuestas
 
 Al ampliar la revisión a otros servicios del IPL, encontramos un segundo documento promocional, esta vez bajo la marca LANCARTOTO.
 
-![F14 — Pagina web secundaria.ipl.edu.do](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/02.webp?raw=true)
+![Página web del Portal](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/02.webp?raw=true)
 
 
 En el portal, la etiqueta `amphtml` indicaba una ubicación externa, bajo `ingatamp[.]online/lancartoto/portal.html`. Su título declaraba LANCARTOTO y la URL indicada como principal correspondía al servicio legítimo.
@@ -62,7 +64,7 @@ En el portal, la etiqueta `amphtml` indicaba una ubicación externa, bajo `ingat
 <link rel="canonical" href="https://portal.ipl.edu.do/">
 ```
 
-**E02:** `portal.html`. [U02: URLScan](https://urlscan.io/result/01a2b4ba-4e87-75af-975c-f1ee40f13e18/).
+**Escaneo del Portal:** <https://urlscan.io/result/01a2b4ba-4e87-75af-975c-f1ee40f13e18/>
 
 ### Idiomas: una página que aparentemente funciona
 
@@ -106,7 +108,7 @@ if (isGooglebot()) return;
 setTimeout(go, delay);
 ```
 
-Si encuentra una coincidencia, el script termina sin ejecutar la redirección. En caso contrario, programa la ejecución de `go()` después de 1,200 milisegundos. Esta función utiliza `window.location.replace(target)` para navegar hacia el dominio externo, sustituyendo la entrada actual del historial del navegador. Por eso, el botón de retroceso no necesariamente devuelve al usuario a la página institucional.
+Si encuentra una coincidencia, el script termina sin ejecutar la redirección. En caso contrario, programa la ejecución de `go()` después de 1.200 milisegundos (1,2 segundos). Esta función utiliza `window.location.replace(target)` para navegar hacia el dominio externo, sustituyendo la entrada actual del historial del navegador. Por eso, el botón de retroceso no necesariamente devuelve al usuario a la página institucional.
 
 ![Flujo de redirección selectiva](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/flujo-idiomas.webp?raw=true)
 
@@ -126,16 +128,11 @@ En el HTML de esta segunda página identificamos 13 enlaces hacia `pusatrestaura
 
 Lo interesante es que no era necesario reemplazar completamente el contenido institucional. Bastaba con añadir un script que controlara el destino del visitante. No estamos ante una redirección HTTP tradicional, sino ante una navegación ejecutada del lado del cliente mediante JavaScript, después de recibir el HTML.
 
-**Defender's Note —** Un monitor que únicamente comprueba respuestas HTTP 200 podría pasar por alto este comportamiento. Resulta importante vigilar la integridad del contenido, los cambios en scripts y las conexiones hacia dominios externos no autorizados.
+{{< alert type="info" title="Nota técnica: Perspectiva del Defensor" >}}
+Un monitor que solo comprueba el status HTTP o una prueba de disponibilidad no está buscando este comportamiento. Para este caso, el control útil es la integridad del documento: comparar título, `rel="canonical"`, `amphtml`, scripts inline, dominios externos y destinos de navegación contra una línea base autorizada. Los cambios deben contrastarse con las modificaciones autorizadas. Un script inesperado que combina lógica de User-Agent y `window.location.replace` merece revisión aunque la página siga devolviendo HTTP 200.
+{{< /alert >}}
 
-[Escaneo de Idiomas en URLScan](https://urlscan.io/result/01a2b4ba-c3d0-751e-b211-2467cd96cfaa/).
-
-
-
-**U03:** [escaneo de Idiomas](https://urlscan.io/result/01a2b4ba-c3d0-751e-b211-2467cd96cfaa/).
-
-> [!TIP]
-> **Defender's Note —** Un monitor que solo verifica el status HTTP o una prueba de disponibilidad no está buscando este comportamiento. Un control de integridad podría vigilar el título, la URL declarada como principal, los dominios externos y scripts añadidos, comparándolos con una línea base autorizada; un cambio legítimo debe quedar asociado a una solicitud de cambio del propietario.
+**Escaneo de Idiomas:** <https://urlscan.io/result/01a2b4ba-c3d0-751e-b211-2467cd96cfaa/>
 
 ### Sistemas: otra sorpresa en Google
 
@@ -146,6 +143,8 @@ Continuando con la búsqueda de otros servicios del Loyola, encontramos algo cur
 Sin embargo, al acceder directamente a la página, encontramos contenido aparentemente normal. A diferencia de los casos anteriores, no pudimos identificar contenido de apuestas dentro de la página ni confirmar la existencia de algún mecanismo de redirección.
 
 Es posible que Google todavía conservara información de una modificación anterior o que existiera algún mecanismo de ocultamiento que no logramos identificar durante nuestra revisión. Por el momento, lo dejaremos como un hallazgo sospechoso.
+
+**Escaneo de Sistemas (pendiente de revalidación):** <https://urlscan.io/result/01a2b4bb-467e-7585-a497-bedca18a3b54/>
 
 ### Una misma institución, diferentes escenarios
 
@@ -165,13 +164,23 @@ Un dominio institucional acumula presencia digital, enlaces y visibilidad con el
 
 La hipótesis de esta investigación es que **la actividad intenta aprovechar la reputación digital de sitios legítimos para mejorar la exposición de contenido de apuestas en motores de búsqueda y conseguir tráfico hacia destinos comerciales**. No hablamos de una transferencia automática de confianza o de un mejor posicionamiento garantizado: los buscadores utilizan múltiples señales y pueden detectar y penalizar estas prácticas.
 
-Este comportamiento se conoce como *Gambling SEO Spam*. Google documenta técnicas similares en sus [políticas de spam (R01)](https://developers.google.com/search/docs/essentials/spam-policies). Las etiquetas de referencia principal y AMP son legítimas; lo anómalo es su asociación con contenido de apuestas ([R02](https://developers.google.com/search/docs/crawling-indexing/canonicalization), [R03](https://developers.google.com/search/docs/crawling-indexing/amp/enhance-amp)).
+Este comportamiento se conoce como *Gambling SEO Spam*. Google documenta técnicas similares en sus [políticas de spam](https://developers.google.com/search/docs/essentials/spam-policies). Las etiquetas de referencia principal y AMP son legítimas; lo anómalo es su asociación con contenido de apuestas ([URL de referencia principal](https://developers.google.com/search/docs/crawling-indexing/canonicalization), [AMP](https://developers.google.com/search/docs/crawling-indexing/amp/enhance-amp)).
 
-![D01 — Modelo conceptual del aprovechamiento de la confianza digital](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/D01-seo-modelo.png?raw=true)
+![Modelo conceptual del aprovechamiento de la confianza digital](https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/D01-seo-modelo.png?raw=true)
 
-*D01. Interpretación del objetivo comercial probable: se observa el contenido y sus vínculos, no se han medido rankings, visitas ni conversiones.*
+*Interpretación del objetivo comercial probable: se observa el contenido y sus vínculos, no se han medido rankings, visitas ni conversiones.*
 
-> **Attacker's Note — La confianza también tiene valor.** Nada en los documentos permite confirmar un robo de información. En cambio, la exposición comercial es una hipótesis sustentada por las marcas, los metadatos y los enlaces observados. La reputación preexistente de un dominio puede ser un activo de interés para el operador, aunque no conozcamos sus decisiones ni el resultado real de la actividad.
+{{< alert type="danger" title="Nota técnica: Perspectiva del Atacante" >}}
+El posible objetivo no es desfigurar la página, sino aprovechar la reputación y visibilidad del dominio institucional. El contenido promocional y la navegación selectiva observados son compatibles con un intento de captar tráfico hacia destinos comerciales. No sabemos si se consiguió mejorar el posicionamiento, generar ingresos o quién realizó las modificaciones.
+{{< /alert >}}
+
+{{< alert type="info" title="Nota técnica: Perspectiva del Defensor" >}}
+Los dominios institucionales deben tratarse como activos de alta reputación. Controles útiles: monitorización de integridad del HTML (título, `canonical`, `amphtml`, scripts inline y dominios externos), allowlist de scripts/CSP, revisión de cambios en CMS, plugins, plantillas y cuentas administrativas, y correlación con Search Console para detectar consultas, páginas o acciones manuales inesperadas. Para distinguir bots reales de spoofing de User-Agent, usar verificación de Googlebot por IP/rDNS cuando sea necesario; no bloquear por cadena de User-Agent sola.
+{{< /alert >}}
+
+{{< alert type="tip" title="Nota técnica: Perspectiva Forense" >}}
+Preservar respuestas HTTP completas, DOM renderizado, HAR, capturas, URLScan, Wayback Machine, registros DNS/certificados, historial de revisiones del CMS y logs de acceso/despliegue. La pregunta clave no es solo "¿hay apuestas?", sino "¿cuándo y mediante qué cambio se introdujo el contenido, y qué versión recibió Googlebot?". Los hashes y snapshots permiten reconstruir la línea temporal sin depender de una captura visual que puede omitir enlaces ocultos o scripts.
+{{< /alert >}}
 
 
 
@@ -183,13 +192,54 @@ La investigación comenzó el miércoles 23 de diciembre de 2026. Al momento de 
 
 Nuestro trabajo aquí es investigar lo que podemos observar, no auditar al equipo de seguridad ni repartir culpables desde la comodidad de una taza de café. El café ya se está enfriando, pero todavía queda una pregunta: ¿y si Loyola no fuera el único?
 
-En el [segundo capítulo](02-gambling-seo-victimology.md) revisaremos los demás sitios dominicanos que encontramos, sus evidencias y las diferencias entre sus técnicas. Porque una página disponible no necesariamente es una página íntegra.
+En el segundo capítulo revisaremos los demás sitios dominicanos que encontramos, sus evidencias y las diferencias entre sus técnicas. Porque una página disponible no necesariamente es una página íntegra.
 
-## Evidencias y referencias del capítulo
+## Indicadores de compromiso (IOC) y observables
 
-- [Inventario E01–E15, U01–U16 y F01–F29](evidence-index.md) — documento de trabajo privado, no publicar los originales sin revisión.
-- U01 [Secundaria](https://urlscan.io/result/01a2a5f9-ac71-736e-a08d-d5814306516d/); U02 [Portal](https://urlscan.io/result/01a2b4ba-4e87-75af-975c-f1ee40f13e18/); U03 [Idiomas](https://urlscan.io/result/01a2b4ba-c3d0-751e-b211-2467cd96cfaa/); U04 [Sistemas](https://urlscan.io/result/01a2b4bb-467e-7585-a497-bedca18a3b54/); U15 [destino asociado a ZONA66](https://urlscan.io/result/019e200b-d255-73af-ba35-9338ea0db546/).
-- [Indicadores contextualizados](iocs.csv) y [hashes SHA-256](sha256.txt).
-- [Fuentes y referencias](references.md).
+Los siguientes indicadores permiten orientar una revisión defensiva. Los dominios externos se presentan como texto neutralizado para evitar accesos accidentales. Su presencia debe evaluarse en contexto; no implica que todo el dominio sea malicioso ni identifica al responsable.
 
-**Nota editorial:** investigación de observación externa sobre material recopilado y aportado por el investigador. No se realizaron pruebas de explotación ni se verificaron sistemas internos. Las capturas de Telegram requieren revisión de privacidad antes de publicación. No afirmar falta de aviso institucional ni ausencia de remediación sin verificarlas.
+| Tipo | Indicador | Contexto |
+|---|---|---|
+| URL externa | https://ingatamp[.]online/lancartoto/loyola.html | Destino definido en el script de Idiomas. |
+| URL externa | https://ingatamp[.]online/lancartoto/portal.html | Referencia AMP del Portal. |
+| URL externa | https://pusatrestaurant[.]com/lancartoto/ | Destino de 13 enlaces en la página externa de Idiomas. |
+| Dominio | zona66[.]com | Referencia asociada al contenido de Secundaria. |
+| Dominio | zona66a24[.]lol | Destino asociado a ZONA66 en un escaneo histórico; relación directa con Secundaria no revalidada. |
+
+**Observables para búsqueda en HTML:** `data-lp-id-redirect="1"`, `isGooglebot`, `window.location.replace`, `LANCARTOTO`, `ZONA66` y `NAGATOTO`. Los tres primeros deben correlacionarse entre sí y con destinos no autorizados; por separado pueden aparecer en código legítimo. NAGATOTO es únicamente una pista de búsqueda en este capítulo.
+
+**Activos institucionales revisados (no son dominios maliciosos):**
+
+- https://secundaria.ipl.edu.do/
+- https://secundaria.ipl.edu.do/zona66/
+- https://portal.ipl.edu.do/
+- https://idiomas.ipl.edu.do/
+- https://sistemas.ipl.edu.do/medios — hallazgo sospechoso, no confirmado.
+
+## Tácticas, técnicas y procedimientos (TTP)
+
+| Técnica observada | Descripción | Alcance de la conclusión |
+|---|---|---|
+| Modificación de contenido web | Sustitución del contenido institucional por páginas de apuestas. | Observada en Secundaria y Portal. |
+| Redirección selectiva mediante JavaScript | El script de Idiomas evita redirigir a visitantes cuyo User-Agent coincide con identificadores de Google. | Lógica observada; efecto sobre Google no verificado. |
+| Gambling SEO Spam | Asociación de marcas de apuestas con direcciones institucionales y referencias AMP. | Contenido observado; objetivo comercial inferido. |
+
+**MITRE ATT&CK:** la modificación visible de páginas públicas es compatible con External Defacement (T1491.002): <https://attack.mitre.org/techniques/T1491/002/>. Es una correspondencia descriptiva, no una atribución ni una confirmación de la táctica de impacto como objetivo del operador. El SEO Cloaking no tiene una equivalencia directa demostrada en este caso. No se asignan técnicas de acceso inicial, persistencia o exfiltración sin evidencia.
+
+## Evidencias públicas y referencias
+
+**Escaneos históricos (URLScan)**
+
+- Secundaria: <https://urlscan.io/result/01a2a5f9-ac71-736e-a08d-d5814306516d/>
+- Portal: <https://urlscan.io/result/01a2b4ba-4e87-75af-975c-f1ee40f13e18/>
+- Idiomas: <https://urlscan.io/result/01a2b4ba-c3d0-751e-b211-2467cd96cfaa/>
+- Sistemas (pendiente de revalidación): <https://urlscan.io/result/01a2b4bb-467e-7585-a497-bedca18a3b54/>
+- Destino asociado a ZONA66: <https://urlscan.io/result/019e200b-d255-73af-ba35-9338ea0db546/>
+
+**Referencias técnicas**
+
+- Google — Políticas de spam: <https://developers.google.com/search/docs/essentials/spam-policies>
+- Google — URL de referencia principal: <https://developers.google.com/search/docs/crawling-indexing/canonicalization>
+- Google — AMP: <https://developers.google.com/search/docs/crawling-indexing/amp/enhance-amp>
+
+**Alcance de la investigación:** análisis externo de material recopilado durante la revisión. No se realizaron pruebas de explotación ni se tuvo acceso a los sistemas internos. Los escaneos documentan observaciones históricas y no garantizan el estado actual de los sitios.
