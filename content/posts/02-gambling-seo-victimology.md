@@ -1,7 +1,7 @@
 ---
 title: "Black Hat SEO: apostando con la confianza de las instituciones dominicanas - Capítulo II"
 date: 2026-12-26
-draft: false
+draft: true
 description: "Capítulo II — Comprometidos a plena vista"
 cover: "https://github.com/starydarkz/starydarkz.github.io/blob/main/static/images/black_hat_SEO.webp?raw=true"
 categories: ["Serie de Investigación"]
